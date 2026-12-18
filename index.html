@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIGeddon</title>
+<meta name="description" content="Personal kit for bank, payment and internet outages and scams: readiness and security checklists, 1-month fund, link and message checks, encrypted vault, bank helplines and crisis guides. Works offline.">
+<meta name="theme-color" content="#0d7680">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AIGeddon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff4f0,#2a201c);--line:light-dark(#efc4b8,#43332c);
+--ink:light-dark(#1a1817,#f4e9e4);--soft:light-dark(#5b4f4a,#bfb0a9);
+--teal:light-dark(#0d7680,#4fb3bb);--claret:light-dark(#990f3d,#e8648c);--amber:light-dark(#8a5a00,#e0b050);
+--on:light-dark(#fff,#10191a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header,main{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header{padding-top:calc(20px + env(safe-area-inset-top));display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-size:34px;line-height:1.05;font-weight:800;margin:0}
+h2{font-size:24px;line-height:1.15;font-weight:800;margin:24px 0 8px}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:6px 0}
+a{color:var(--teal)}
+.sub{color:var(--soft);font-size:14px;margin-top:4px}
+.score{text-align:right}
+.score b{display:block;font-size:40px;line-height:1;font-weight:800;color:var(--teal)}
+.score span{font-size:13px;color:var(--soft)}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:14px 0 4px}
+.meter i{display:block;height:100%;background:var(--teal);transition:width .3s}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+textarea,input,select{width:100%;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px}
+select{min-height:48px}
+textarea{min-height:140px;resize:vertical}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+button,.btn{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--teal);color:var(--on);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.ghost,.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+button.warn{background:var(--claret);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.note{font-size:14px;color:var(--soft)}
+.msg{font-size:14px;font-weight:600;color:var(--claret);min-height:1.4em}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;min-height:60px;color:var(--soft);text-decoration:none;font-size:13px;font-weight:600}
+nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+nav a[aria-current=page]{color:var(--teal)}
+nav a[aria-current=page] svg{stroke-width:2.6}
+.verdict{border-left:6px solid var(--v)}
+.verdict .tag{display:inline-block;font-weight:800;font-size:22px;color:var(--v)}
+.verdict ul{margin:6px 0;padding-left:20px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.tick{flex:none;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;background:transparent;border:2px solid var(--line);color:transparent;font-size:22px;line-height:1}
+.item.done .tick{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.item.due .tick{border-color:var(--amber)}
+.item b{display:block;font-size:16px}
+.item small{display:block;color:var(--soft);font-size:14px}
+.item em{font-style:normal;font-size:13px;font-weight:600;color:var(--teal)}
+.item.due em{color:var(--amber)}
+.alarm{background:var(--claret);color:#fff;border:0}
+.alarm h2{margin-top:0;color:#fff}
+.alarm ol{margin:8px 0;padding-left:22px}
+.alarm li{margin:6px 0}
+.lines{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;font-size:15px;margin-top:10px;align-items:baseline}
+.lines b{font-size:18px;color:var(--teal);text-align:right;overflow-wrap:anywhere}
+.lines b.web{font-size:15px}
+.vitem{border-top:1px solid var(--line);padding:12px 0}
+.vitem:first-child{border-top:0}
+.vitem pre{white-space:pre-wrap;font:inherit;font-size:15px;margin:6px 0 0;overflow-wrap:anywhere}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vhead b{overflow-wrap:anywhere}
+.small{min-height:44px;padding:6px 12px;font-size:14px}
+.offline{background:var(--amber);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:6px 12px}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 4px;padding:2px 16px}
+.seg::-webkit-scrollbar{display:none}
+.seg a{flex:none;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;border-radius:20px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.seg a[aria-current=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+[data-sub][hidden]{display:none}
+.pill{display:inline-flex;gap:8px;align-items:center;margin:0;padding:8px 14px;min-height:44px;border:1.5px solid var(--line);border-radius:22px;font-size:15px;cursor:pointer}
+.pill input{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+.pill:has(input:checked){border-color:var(--teal);color:var(--teal)}
+.small-pill{min-height:44px;padding:6px 10px;font-size:13px}
+.how{display:block;font-size:13px;margin-top:4px;padding:6px 8px;border-radius:6px;background:var(--bg);color:var(--ink)}
+.count{font-weight:700;color:var(--teal);margin-top:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid2 label{margin-top:4px}
+.frow{padding:10px 0;border-top:1px solid var(--line)}
+.frow:first-child{border-top:0;padding-top:0}
+.frow>label{margin:0 0 6px}
+.fin{display:flex;gap:8px;align-items:center}
+.fin input[type=number]{flex:1}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding-top:12px;border-top:2px solid var(--teal)}
+.total span{font-weight:700}
+.total b{font-size:30px;font-weight:800;color:var(--teal);overflow-wrap:anywhere}
+.target{font-weight:600;margin:12px 0 0}
+.kit{display:flex;gap:12px;align-items:center;margin:0;padding:10px 0;font-weight:400;border-top:1px solid var(--line)}
+.kit:first-child{border-top:0}
+.kit input{width:22px;height:22px;flex:none;accent-color:var(--teal)}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px}
+details.acc summary{font-weight:700;padding:14px 0;min-height:48px;cursor:pointer}
+details.acc[open]{padding-bottom:12px}
+details.acc h4{margin:12px 0 4px;font-size:15px}
+details.acc ul{margin:4px 0;padding-left:20px}
+.bank h3{margin:0}
+.bline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.bline>a{font-size:17px;font-weight:700;text-align:right;white-space:nowrap}
+.kind{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;margin-top:2px;background:var(--line);color:var(--ink)}
+.kind.free{background:var(--teal);color:var(--on)}
+.unc{color:var(--amber);font-weight:700}
+.genout{display:block;font:600 19px/1.4 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;padding:12px;margin:12px 0 0;background:var(--bg);border-radius:10px;overflow-wrap:anywhere}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;overflow-wrap:anywhere}
+.real{font-size:20px;overflow-wrap:anywhere}
+.ctry{display:flex;gap:12px;align-items:center;margin-top:16px}
+.ctry label{margin:0;flex:none}
+.lines a{text-decoration:none;color:inherit}
+.case-btn{display:flex;width:100%;margin:8px 0;text-align:left;justify-content:flex-start}
+#bank-q{margin:8px 0 4px}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ask .btn:last-child:nth-child(odd){grid-column:1/-1}
+.ask .btn,.ask-ai{justify-content:center;min-height:52px;font-size:17px}
+.ask-ai{width:100%;margin-top:14px}
+.ask .btn{gap:10px}
+.ai-ico{width:22px;height:22px;flex:none;fill:currentColor}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.frames img{width:100%;border-radius:6px;display:block}
+/* boot screen */
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at center,#2a0402 0%,#090000 70%);color:#ff3b24;font:13px/1.55 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;display:grid;grid-template-rows:1fr auto;overflow:hidden;transition:opacity .6s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px)}
+#intro .hud{position:relative;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px 0}
+#intro svg{width:min(78vw,340px);height:auto;filter:drop-shadow(0 0 6px #ff2a12)}
+#intro .spin{transform-origin:50% 50%;animation:spin 9s linear infinite}
+#intro .spin2{transform-origin:50% 50%;animation:spin 5s linear infinite reverse}
+#intro .ttl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:800 clamp(34px,11vw,56px)/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:.06em;color:#ff4a30;text-shadow:0 0 12px #ff1e00,0 0 2px #fff;animation:flick 3.2s infinite}
+#intro .log{position:absolute;left:16px;top:calc(14px + env(safe-area-inset-top));right:16px;white-space:pre-wrap;opacity:.9;font-size:12px;min-height:9em}
+#intro .data{position:absolute;right:16px;bottom:8px;text-align:right;font-size:11px;opacity:.55;white-space:pre}
+#intro .go{position:relative;z-index:1;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+#intro button{font:600 15px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;min-height:48px;padding:12px 20px;background:transparent;color:#ff4a30;border:1.5px solid #ff4a30;border-radius:4px;box-shadow:0 0 10px rgba(255,40,10,.35) inset}
+#intro button.main{background:#ff2a12;color:#120000}
+#intro label{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;font-size:12px;color:#ff6a50;margin:4px 0 0;font-weight:400}
+#intro label input{width:20px;height:20px;accent-color:#ff2a12}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.35}95%{opacity:1}96%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}#intro .spin,#intro .spin2,#intro .ttl{animation:none}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="AIGeddon start screen">
+  <div class="hud">
+    <div class="log" id="boot-log" aria-live="polite"></div>
+    <svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#ff3b24">
+      <circle cx="100" cy="100" r="92" stroke-width="1" opacity=".5"/>
+      <g class="spin"><circle cx="100" cy="100" r="80" stroke-width="2" stroke-dasharray="4 8"/><path d="M100 14v14M100 172v14M14 100h14M172 100h14" stroke-width="2"/></g>
+      <g class="spin2"><circle cx="100" cy="100" r="64" stroke-width="1.5" stroke-dasharray="40 14 6 14"/></g>
+      <circle cx="100" cy="100" r="46" stroke-width="1" opacity=".6"/>
+      <path d="M60 100h22M118 100h22M100 60v22M100 118v22" stroke-width="1.5"/>
+    </svg>
+    <div class="ttl">AIGEDDON</div>
+    <div class="data" id="boot-data"></div>
+  </div>
+  <div class="go">
+    <button class="main" id="enter-sound" type="button">ENTER ▸ SOUND ON</button>
+    <button id="enter-silent" type="button">SILENT</button>
+    <label><input type="checkbox" id="skip-intro"> Skip this screen next time</label>
+  </div>
+</div>
+<div class="offline" id="offline" hidden>You're offline. Everything except the AI check and web links still works.</div>
+<header>
+  <div>
+    <h1>AIGeddon</h1>
+    <p class="sub">Saved on this phone only</p>
+  </div>
+  <div class="score"><b id="score">0%</b><span>ready</span></div>
+</header>
+
+<main>
+<!-- READY -->
+<section id="ready" aria-labelledby="ready-h">
+  <div class="meter" aria-hidden="true"><i id="meter" style="width:0"></i></div>
+  <div class="seg" role="navigation" aria-label="Ready sections">
+    <a href="#ready">Checklist</a><a href="#ready/security">Security</a><a href="#ready/fund">1-month fund</a><a href="#ready/supplies">Supplies</a><a href="#ready/household">Household</a>
+  </div>
+  <div data-sub="">
+    <h2 id="ready-h">Are you ready for an outage?</h2>
+    <p class="note">Tap the circle when an item is done. Items that need refreshing come back as due.</p>
+    <div class="card" id="list"></div>
+  </div>
+  <div data-sub="security" hidden>
+    <h2>Security checkup</h2>
+    <p class="note">Phone and account settings that stop most takeovers. Where to find each one is shown under it.</p>
+    <div class="row" role="radiogroup" aria-label="Your phone">
+      <label class="pill"><input type="radio" name="os" value="android"> Android</label>
+      <label class="pill"><input type="radio" name="os" value="ios"> iPhone</label>
+    </div>
+    <p class="count" id="sec-count"></p>
+    <h3>Phone</h3><div class="card" id="sec-phone"></div>
+    <h3>Accounts</h3><div class="card" id="sec-acct"></div>
+  </div>
+  <div data-sub="fund" hidden>
+    <h2>1-month fund</h2>
+    <p class="note">What one month of life costs your household if cards, UPI and transfers stop. Enter monthly amounts in your own currency; leave blank what doesn't apply.</p>
+    <div class="card" id="fund-rows"></div>
+    <div class="card">
+      <label for="f-buffer">Emergency buffer on top (%)</label>
+      <input id="f-buffer" data-f="buffer" type="number" min="0" max="200" inputmode="numeric">
+      <p class="note">For a hospital visit, a repair or prices jumping during a crisis. 20% is a sensible start.</p>
+      <div class="total"><span>Your 1-month fund</span><b id="f-total">0</b></div>
+      <p class="note" id="f-split"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Where the money is</h3>
+      <label for="f-cash">Cash at home</label><input id="f-cash" data-f="have_cash" type="number" min="0" inputmode="decimal">
+      <label for="f-bank2">In a second, unrelated bank</label><input id="f-bank2" data-f="have_bank2" type="number" min="0" inputmode="decimal">
+      <div class="meter" aria-hidden="true"><i id="f-meter" style="width:0"></i></div>
+      <p id="f-status"></p>
+      <p class="note">Keep at least the bills you can only pay in cash at home, in small notes. Keep it hidden and split between two places.</p>
+    </div>
+  </div>
+  <div data-sub="supplies" hidden>
+    <h2>Supplies</h2>
+    <p class="note">Say who you're stocking for. Targets update as you type; fill in what you already have.</p>
+    <div class="card">
+      <div class="grid2">
+        <div><label for="s-adults">Adults</label><input id="s-adults" data-s="adults" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="s-kids">Children</label><input id="s-kids" data-s="kids" type="number" min="0" inputmode="numeric"></div>
+      </div>
+      <p class="note">The cash target comes from your 1-month fund.</p>
+    </div>
+    <div id="sup-rows"></div>
+    <h3>Kit</h3>
+    <div class="card" id="sup-kit"></div>
+  </div>
+  <div data-sub="household" hidden>
+    <h2>Household plan</h2>
+    <p class="note">Agree this together once, then print the emergency sheet (Crisis → Act now). ID and policy numbers belong in the vault.</p>
+    <div class="card">
+      <label for="h-family">People and close contacts</label><textarea id="h-family" data-k="family" placeholder="Name – phone number"></textarea>
+      <label for="h-out">Out-of-town contact everyone checks in with</label><input id="h-out" data-k="outcontact" autocomplete="off" placeholder="Someone in another city, for when local lines are jammed">
+      <label for="h-meet">Meeting point near home</label><input id="h-meet" data-k="meet" autocomplete="off">
+      <label for="h-meet2">Backup meeting point outside the area</label><input id="h-meet2" data-k="meet2" autocomplete="off">
+      <label for="h-checks">Who checks on whom</label><textarea id="h-checks" data-k="checks" style="min-height:90px" placeholder="e.g. Asha calls Grandma, Ravi picks up the kids"></textarea>
+      <label for="h-care">Medicines, allergies and care needs (pets too)</label><textarea id="h-care" data-k="care" style="min-height:90px"></textarea>
+      <label for="h-school">Schools and workplaces: pickup plan</label><textarea id="h-school" data-k="school" style="min-height:90px"></textarea>
+      <p class="note">Saved as you type.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECK -->
+<section id="check" aria-labelledby="check-h" hidden>
+  <div class="seg" role="navigation" aria-label="Check sections">
+    <a href="#check">Message</a><a href="#check/link">Link</a><a href="#check/password">Password</a><a href="#check/scams">Scam guide</a>
+  </div>
+  <div data-sub="">
+    <h2 id="check-h">Is this a scam?</h2>
+    <p class="note">Paste an SMS, email or WhatsApp message, or describe a call or video. Quick check runs on this phone and works offline. For a fuller answer, tap Ask AI and pick ChatGPT, Claude, Gemini or Copilot: it opens your own app with the question ready. Free with your account; needs internet.</p>
+    <form id="scam-form" class="card">
+      <label for="scam-text">Message or call details</label>
+      <textarea id="scam-text" placeholder="e.g. Dear customer, due to a system outage your account is frozen. Verify at bit.ly/… within 2 hours"></textarea>
+      <p class="note" style="margin:12px 0 0"><b>Sending a screenshot, video or voice note too?</b> Tick it, then add it in the app with its + button.</p>
+      <div class="row" style="margin-top:6px">
+        <label class="pill"><input type="checkbox" data-att="shots"> Screenshots</label>
+        <label class="pill"><input type="checkbox" data-att="video"> Video</label>
+        <label class="pill"><input type="checkbox" data-att="voice"> Voice note</label>
+      </div>
+      <p class="note" id="att-note"></p>
+      <button type="button" class="btn ask-ai" id="ask-ai" aria-expanded="false" aria-controls="ai-pick">Ask AI</button>
+      <div id="ai-pick" hidden>
+        <p class="note" style="margin:12px 0 0"><b>Which AI do you use?</b> It opens in your own app or website.</p>
+        <div class="ask">
+          <a class="btn" data-ai="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener"><svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>ChatGPT</a>
+          <a class="btn" data-ai="claude" href="https://claude.ai/new" target="_blank" rel="noopener"><svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</a>
+          <a class="btn" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener"><svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg>Gemini</a>
+          <a class="btn" data-ai="copilot" href="https://copilot.microsoft.com/" target="_blank" rel="noopener"><svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>Copilot</a>
+        </div>
+      </div>
+      <div class="row"><button type="submit" class="ghost">Quick check (offline)</button><button type="button" class="ghost" id="scam-clear">Clear</button></div>
+      <p class="msg" id="scam-msg" role="status"></p>
+      <p class="note">Remove OTPs, passwords and full card or account numbers first. What you send goes to the AI company you pick, under your own account.</p>
+    </form>
+    <div id="scam-out" aria-live="polite"></div>
+    <div class="card">
+      <h3 style="margin-top:0">Video? Turn it into pictures first</h3>
+      <p class="note">Claude can't watch video, and ChatGPT often can't either. Pick the video and AIGeddon takes 4 still pictures from it, on this phone. Save them, then attach them in the app.</p>
+      <input type="file" id="v-file" accept="video/*" aria-label="Choose a video">
+      <div class="frames" id="frames"></div>
+      <div class="row" id="frames-act" hidden><button type="button" id="frames-save">Save pictures</button></div>
+      <p class="msg" id="frames-msg" role="status"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">What AI can and can't tell</h3>
+      <ul>
+        <li>Good at: scam patterns, pressure tactics, fake links, and requests for money, codes or apps.</li>
+        <li>Can't prove: whether a voice or video was made by AI. No tool does this reliably. Judge it by what you're being asked to do.</li>
+        <li>When money is involved, don't act on any answer alone. Call the bank or the person on a number you already know.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Rules that beat most scams</h3>
+      <ul>
+        <li>No real bank asks you to move money to a "safe account".</li>
+        <li>Never share an OTP, PIN or password, and never install a screen-sharing or remote-access app because someone asked.</li>
+        <li>Never use a link or number from the message itself. Call the number printed on your card or the bank's official site.</li>
+        <li>Urgency ("2 hours", "account frozen", "arrest") is the scammer's main tool. Slow down.</li>
+        <li>A familiar voice asking for money can be an AI clone. Ask for your family code word.</li>
+      </ul>
+    </div>
+  </div>
+  <div data-sub="link" hidden>
+    <h2>Is this link safe?</h2>
+    <p class="note">Paste a link from a message or email. It's checked on your phone and never opened.</p>
+    <form id="link-form" class="card">
+      <label for="link-text">Link</label>
+      <input id="link-text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. hdfc-kyc-update.xyz/login">
+      <div class="row"><button type="submit">Inspect link</button><button type="button" class="ghost" id="link-clear">Clear</button></div>
+      <p class="msg" id="link-msg" role="status"></p>
+    </form>
+    <div id="link-out" aria-live="polite"></div>
+    <div class="card">
+      <h3 style="margin-top:0">How to read a link</h3>
+      <p>Only the name just before the first single "/" decides where you go. Read it from right to left: in <b class="mono">sbi.co.in.secure-login.xyz/kyc</b> the real site is <b>secure-login.xyz</b>, not SBI.</p>
+    </div>
+  </div>
+  <div data-sub="password" hidden>
+    <h2>Passwords</h2>
+    <div class="card">
+      <h3 style="margin-top:0">Make a strong one</h3>
+      <div class="row" style="margin-top:0" role="radiogroup" aria-label="Kind of password">
+        <label class="pill"><input type="radio" name="gen" value="words" checked> Words</label>
+        <label class="pill"><input type="radio" name="gen" value="chars"> Random characters</label>
+      </div>
+      <output id="gen-out" class="genout"></output>
+      <p class="note" id="gen-note"></p>
+      <div class="row"><button type="button" id="gen-new">New one</button><button type="button" class="ghost" id="gen-copy">Copy</button></div>
+    </div>
+    <form class="card" id="pw-form">
+      <h3 style="margin-top:0">How strong is mine?</h3>
+      <label for="pw-text">Type a password</label>
+      <input id="pw-text" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="row"><label class="pill"><input type="checkbox" id="pw-show"> Show</label></div>
+      <div class="meter" aria-hidden="true"><i id="pw-meter" style="width:0"></i></div>
+      <div id="pw-out" aria-live="polite"></div>
+      <p class="note">Checked on this phone. Nothing is sent or saved. Safer still: test one that is similar, not your real password.</p>
+    </form>
+    <div class="card">
+      <h3 style="margin-top:0">Rules that matter</h3>
+      <ul>
+        <li>A different password for every site. A password manager makes this painless.</li>
+        <li>Your email and password manager get the longest ones: 6 or more random words.</li>
+        <li>Turn on a passkey or authenticator app wherever offered. It stops most stolen-password logins.</li>
+        <li>Never type a password into a page you reached from a link in a message.</li>
+      </ul>
+    </div>
+  </div>
+  <div data-sub="scams" hidden>
+    <h2>Scam guide</h2>
+    <p class="note">How the common ones work. Tap one to open it.</p>
+    <div id="scam-lib"></div>
+  </div>
+</section>
+
+<!-- VAULT -->
+<section id="vault" aria-labelledby="vault-h" hidden>
+  <h2 id="vault-h">Emergency vault</h2>
+  <p class="note">Notes are encrypted on this phone with your passphrase. Nobody can read them without it, including you if you forget it. Keep text only: policy numbers, where documents are, your family code word.</p>
+  <div id="vault-body" class="card"></div>
+  <div class="card">
+    <h3 style="margin-top:0">Back up everything</h3>
+    <p class="note">Your checklist, numbers, plan, case log and vault live only on this phone. Make an encrypted backup and keep it somewhere else: email it to yourself, save it to Drive or iCloud, or print it.</p>
+    <form id="b-make">
+      <label for="b-pass1">Backup passphrase (at least 10 characters)</label><input type="password" id="b-pass1" autocomplete="new-password">
+      <label for="b-pass2">Type it again</label><input type="password" id="b-pass2" autocomplete="new-password">
+      <div class="row"><button type="submit">Make backup</button></div>
+      <p class="msg" id="b-msg" role="status"></p>
+    </form>
+    <div id="b-ready" hidden>
+      <textarea id="b-text" readonly class="mono" style="min-height:90px;font-size:12px"></textarea>
+      <div class="row"><button type="button" id="b-copy">Copy</button><button type="button" class="ghost" id="b-save">Save as file</button></div>
+    </div>
+    <h3>Restore</h3>
+    <form id="b-restore">
+      <label for="b-in">Paste the backup text, or choose the file</label>
+      <textarea id="b-in" class="mono" style="min-height:80px;font-size:12px"></textarea>
+      <input type="file" id="b-file" accept=".txt,text/plain" style="margin-top:8px" aria-label="Backup file">
+      <label for="b-rpass">Backup passphrase</label><input type="password" id="b-rpass" autocomplete="off">
+      <div class="row"><button type="submit" id="b-go">Restore</button></div>
+      <p class="msg" id="b-rmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- CRISIS -->
+<section id="crisis" aria-labelledby="crisis-h" hidden>
+  <div class="ctry"><label for="country">Country</label><select id="country"></select></div>
+  <div class="seg" role="navigation" aria-label="Crisis sections">
+    <a href="#crisis">Act now</a><a href="#crisis/hit">I've been hit</a><a href="#crisis/banks">Bank lines</a><a href="#crisis/outage">Outages</a>
+  </div>
+  <div data-sub="">
+    <div class="card alarm">
+      <h2 id="crisis-h">Banks or payments down? Do this</h2>
+      <ol>
+        <li>Don't move or withdraw money because a message, call or social post tells you to. Check the bank's own app or site, or call the number on your card.</li>
+        <li>Pay for essentials with cash. Keep receipts and screenshots of anything that fails.</li>
+        <li>Expect scams to spike. Nobody genuine needs your OTP, PIN, a "safe account" or a remote-access app.</li>
+        <li>Write down any wrong balance or missing payment, with the time. Report it to the bank in writing when service is back.</li>
+        <li>Check on family, older relatives first. Use your code word for any urgent money request.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Emergency and fraud numbers</h3>
+      <div class="lines" id="lines"></div>
+      <p class="note" id="lines-note"></p>
+      <label for="c-fraud">Add your own number (local police, embassy, anything missing)</label>
+      <input id="c-fraud" data-k="fraud" autocomplete="off">
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">My numbers</h3>
+      <label for="c-banks">Bank and card helplines (one per line)</label>
+      <textarea id="c-banks" data-k="banks" placeholder="Add them from Bank lines, or copy from the back of your card"></textarea>
+      <label for="c-cash">Cash at home</label>
+      <input id="c-cash" data-k="cash" inputmode="decimal" autocomplete="off">
+      <p class="note">Family, meeting points and who checks on whom are in Ready → Household.</p>
+      <div class="row"><button type="button" id="copy-sheet">Copy emergency sheet</button></div>
+      <p class="msg" id="crisis-msg" role="status"></p>
+      <p class="note">Paste the sheet into your notes app and print a copy. Paper works when your battery is dead.</p>
+    </div>
+  </div>
+  <div data-sub="hit" hidden>
+    <h2>What happened?</h2>
+    <p class="note">Pick one. Do the steps in order, tick them off, and add notes to the log as you go. It all stays on this phone.</p>
+    <div id="hit"></div>
+  </div>
+  <div data-sub="banks" hidden>
+    <h2>Bank and card helplines</h2>
+    <p class="note" id="bank-note"></p>
+    <input id="bank-q" type="search" placeholder="Search banks" aria-label="Search banks" autocomplete="off">
+    <div id="bank-list"></div>
+  </div>
+  <div data-sub="outage" hidden>
+    <h2>Outage playbooks</h2>
+    <p class="note">What to do in the first hour, day and week.</p>
+    <div id="playbooks"></div>
+  </div>
+</section>
+</main>
+
+<nav aria-label="Sections">
+  <a href="#ready"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Ready</a>
+  <a href="#check"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>Check</a>
+  <a href="#vault"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Vault</a>
+  <a href="#crisis"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>Crisis</a>
+</nav>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const daysSince = s => { const [y,m,d] = s.split('-').map(Number); const t = new Date(); t.setHours(0,0,0,0); return Math.round((t - new Date(y, m-1, d)) / 864e5); };
+const stamp = iso => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+const fmt = n => Math.round(n).toLocaleString();
+const num = v => Math.max(0, Number(v) || 0);
+const tap = (btn, text) => { const old = btn.textContent; btn.textContent = text; setTimeout(() => { btn.textContent = old; }, 1800); };
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); if (btn) tap(btn, 'Copied'); return true; }
+  catch { if (btn) tap(btn, 'Copy blocked'); return false; }
+}
+
+/* ---------- storage: this phone only ---------- */
+const LS = 'crisiskit:';
+const load = k => { try { return JSON.parse(localStorage.getItem(LS + k)); } catch { return null; } };
+function save(k, v) {
+  if (v && typeof v === 'object') v.at = Date.now();
+  try { localStorage.setItem(LS + k, JSON.stringify(v)); }
+  catch (e) { console.warn('save failed', e); alert('Could not save on this phone. Storage may be full or blocked.'); }
+}
+const later = (() => { const t = {}; return (k, fn) => { clearTimeout(t[k]); t[k] = setTimeout(fn, 400); }; })();
+const state = {
+  ready: load('ready') || { done: {} }, crisis: load('crisis') || {}, vault: load('vault') || null,
+  fund: load('fund') || { buffer: 20, amt: {}, cash: {} }, supplies: load('supplies') || { days: {}, have: {}, kit: {} },
+  incident: load('incident') || null, prefs: load('prefs') || {}
+};
+// Ask the browser not to clear our data under storage pressure.
+navigator.storage?.persist?.().catch(() => {});
+
+const isWeb = n => /[a-z]/i.test(n);
+const numLink = n => isWeb(n)
+  ? `<a href="https://${esc(n)}" target="_blank" rel="noopener">${esc(n)}</a>`
+  : `<a href="tel:${esc(n.replace(/[^\d+]/g, ''))}">${esc(n)}</a>`;
+
+/* ---------- READY: checklist + security checkup (one score) ---------- */
+const CHECK = [
+  ['cash', 'Cash at home for 1 month', 'Cards and UPI fail first in an outage. Work out the amount in 1-month fund.', 90],
+  ['bank2', 'A second account at an unrelated bank', 'If one bank is hit, the other still works.', 0],
+  ['pay2', 'A second way to pay', 'A card on a different network, or a wallet that isn\'t tied to your main bank.', 0],
+  ['pwm', 'Password manager, a different password per site', 'One leaked password then can\'t open everything else.', 0],
+  ['mfa-mail', 'Passkey or authenticator app on your email', 'Email resets every other account. Prefer this to SMS codes.', 0],
+  ['mfa-bank', 'Strongest login option on every bank and broker', 'Turn on app-based approval or passkeys where offered.', 0],
+  ['alerts', 'Transaction alerts on every account', 'SMS and app alerts for any amount, so you see fraud in minutes.', 0],
+  ['statements', 'Recent statements and holdings saved offline', 'Proof of what you own if records are wrong or locked. Refresh every 3 months.', 90],
+  ['docs', 'Copies of IDs, insurance and property papers', 'Printed, or on an encrypted USB drive kept at home.', 180],
+  ['codeword', 'Family code word agreed', 'For any urgent call asking for money. Store it in the vault.', 0],
+  ['updates', 'Phone and computer updated', 'Most attacks use holes that are already fixed. Check monthly.', 30],
+  ['power', 'Power bank charged, key numbers on paper', 'Use the emergency sheet in Crisis to print the numbers.', 30]
+].map(([id, t, w, r]) => ({ id, t, w, r }));
+// g: phone | acct. a: Android path, i: iPhone path, h: same for both.
+const SEC = [
+  { g: 'phone', id: 's-lock', t: 'Screen lock: 6+ digit PIN, plus fingerprint or face', w: 'A 4-digit PIN or a pattern can be watched over your shoulder.', a: 'Settings → Security → Screen lock', i: 'Settings → Face ID & Passcode → Change Passcode' },
+  { g: 'phone', id: 's-theft', t: 'Theft protection on', w: 'Locks a snatched phone, and asks for your face or fingerprint before key settings change.', a: 'Settings → Google → All services → Theft protection (newer Android versions)', i: 'Settings → Face ID & Passcode → Stolen Device Protection' },
+  { g: 'phone', id: 's-find', t: 'Find my phone on, and you know how to erase it', w: 'If the phone is gone, you can lock or wipe it from any browser.', a: 'Settings → Google → Find My Device. To erase: android.com/find', i: 'Settings → your name → Find My → Find My iPhone. To erase: icloud.com/find' },
+  { g: 'phone', id: 's-simpin', t: 'SIM PIN set', w: 'A thief who takes out your SIM can\'t use it to get your OTPs. Get the default PIN from your operator first: 3 wrong tries locks the SIM.', a: 'Settings → Security → More security settings → SIM card lock (wording varies by brand)', i: 'Settings → Mobile Service (or Cellular) → SIM PIN' },
+  { g: 'phone', id: 's-preview', t: 'Message previews hidden on the lock screen', w: 'Stops anyone reading your OTPs without unlocking.', a: 'Settings → Notifications → Notifications on lock screen → hide sensitive content', i: 'Settings → Notifications → Show Previews → When Unlocked' },
+  { g: 'phone', id: 's-apps', t: 'No apps from outside the official store', w: 'Scammers send "support" or "KYC" apps as files that steal SMS and OTPs.', a: 'Settings → Apps → Special app access → Install unknown apps: all Not allowed', i: 'Settings → General → VPN & Device Management: remove any profile you don\'t recognise' },
+  { g: 'phone', id: 's-perms', t: 'App permissions reviewed', r: 90, w: 'Take SMS, Accessibility and screen-recording access away from anything that doesn\'t clearly need it.', a: 'Settings → Security & privacy → Privacy → Permission manager, and Settings → Accessibility', i: 'Settings → Privacy & Security' },
+  { g: 'phone', id: 's-backup', t: 'Phone backed up', r: 30, w: 'If the phone is lost or wiped, you get contacts, photos and authenticator codes back.', a: 'Settings → Google → Backup', i: 'Settings → your name → iCloud → iCloud Backup' },
+  { g: 'acct', id: 's-recovery', t: 'Recovery phone and email up to date on your main email', w: 'This is how you get back in after a hack. An old number lets someone else in.', h: 'Google: myaccount.google.com → Security. Apple: Settings → your name → Sign-In & Security.' },
+  { g: 'acct', id: 's-sessions', t: 'Signed out of devices you don\'t use', r: 90, w: 'Email, WhatsApp, banking and social apps all list where you are signed in.', h: 'Google: myaccount.google.com → Security → Your devices. WhatsApp: Settings → Linked devices.' },
+  { g: 'acct', id: 's-wa', t: 'WhatsApp two-step verification PIN on', w: 'Stops someone who gets your SMS code from taking over your WhatsApp.', h: 'WhatsApp → Settings → Account → Two-step verification' },
+  { g: 'acct', id: 's-breach', t: 'Checked whether your email is in a known data breach', r: 180, w: 'If it is, change that password everywhere you used it.', h: 'haveibeenpwned.com (needs internet)' },
+  { g: 'acct', id: 's-limits', t: 'Daily transfer and UPI limits set to what you need', w: 'Caps how much a scammer or thief can take in one go.', h: 'In each bank app: Cards or Payments → Limits' },
+  { g: 'acct', id: 's-credit', t: 'Credit report checked; frozen where that\'s offered', r: 365, w: 'Shows loans or cards opened in your name.', h: 'India: CIBIL or another bureau. UAE: AECB. US: freeze for free at Equifax, Experian and TransUnion.' },
+  { g: 'acct', id: 's-simlock', t: 'SIM-change lock with your operator, if offered', w: 'Makes it harder for a scammer to move your number to their SIM.', h: 'Ask your operator, or look in its app for "SIM protection", "number lock" or "port-out PIN".' }
+];
+const ALL = [...CHECK, ...SEC];
+const os = () => state.prefs.os || (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document ? 'ios' : 'android');
+function status(it) {
+  const d = state.ready.done[it.id];
+  if (!d) return 'todo';
+  return it.r && daysSince(d) > it.r ? 'due' : 'done';
+}
+function itemHTML(it) {
+  const s = status(it), d = state.ready.done[it.id];
+  const when = s === 'due' ? 'Due again (last done ' + esc(d) + ')' : s === 'done' ? 'Done ' + esc(d) + (it.r ? ' · refresh every ' + it.r + ' days' : '') : '';
+  const how = it.h || (it.a && (os() === 'ios' ? it.i : it.a));
+  return `<div class="item ${s}"><button class="tick" type="button" data-id="${it.id}" aria-pressed="${s === 'done'}" aria-label="${esc(it.t)}">✓</button>
+    <div><b>${esc(it.t)}</b><small>${esc(it.w)}</small>${how ? `<span class="how">${esc(how)}</span>` : ''}${when ? `<em>${when}</em>` : ''}</div></div>`;
+}
+function renderReady() {
+  const pct = Math.round(ALL.filter(it => status(it) === 'done').length / ALL.length * 100);
+  $('#score').textContent = pct + '%';
+  $('#meter').style.width = pct + '%';
+  $('#list').innerHTML = CHECK.map(itemHTML).join('');
+  $('#sec-phone').innerHTML = SEC.filter(it => it.g === 'phone').map(itemHTML).join('');
+  $('#sec-acct').innerHTML = SEC.filter(it => it.g === 'acct').map(itemHTML).join('');
+  $('#sec-count').textContent = SEC.filter(it => status(it) === 'done').length + ' of ' + SEC.length + ' done';
+  document.querySelectorAll('input[name=os]').forEach(r => { r.checked = r.value === os(); });
+}
+$('#ready').addEventListener('click', e => {
+  const b = e.target.closest('.tick'); if (!b) return;
+  const it = ALL.find(x => x.id === b.dataset.id);
+  const done = { ...state.ready.done };
+  if (status(it) === 'done') delete done[it.id]; else done[it.id] = today();
+  state.ready = { done };
+  save('ready', state.ready);
+  renderReady();
+});
+document.querySelectorAll('input[name=os]').forEach(r => r.addEventListener('change', () => {
+  state.prefs = { ...state.prefs, os: r.value }; save('prefs', state.prefs); renderReady();
+}));
+
+/* ---------- READY: 1-month fund ---------- */
+// [id, label, usually needs cash in an outage]
+const FUND = [
+  ['rent', 'Rent or home loan EMI', false], ['groceries', 'Groceries and household items', true],
+  ['fuel', 'Petrol, fuel and transport', true], ['utilities', 'Electricity, water and gas', false],
+  ['phone', 'Phone and internet', false], ['medical', 'Medicines and doctor visits', true],
+  ['school', 'School fees and childcare', false], ['loans', 'Other EMIs and card bills', false],
+  ['insurance', 'Insurance premiums', false], ['help', 'Domestic help and drivers', true],
+  ['family', 'Support for parents or family', true], ['other', 'Anything else you must pay', true]
+];
+function fundCalc() {
+  const f = state.fund, k = 1 + num(f.buffer) / 100;
+  let base = 0, cash = 0;
+  for (const [id] of FUND) { const a = num(f.amt[id]); base += a; if (f.cash[id] ?? FUND.find(x => x[0] === id)[2]) cash += a; }
+  return { base, total: base * k, cash: cash * k, buffer: base * (k - 1) };
+}
+function renderFund() {
+  const f = state.fund;
+  $('#fund-rows').innerHTML = FUND.map(([id, label, dflt]) => `<div class="frow">
+      <label for="fa-${id}">${esc(label)}</label>
+      <div class="fin"><input id="fa-${id}" data-fa="${id}" type="number" min="0" inputmode="decimal" value="${esc(f.amt[id] ?? '')}">
+      <label class="pill small-pill"><input type="checkbox" data-fc="${id}" ${(f.cash[id] ?? dflt) ? 'checked' : ''}> Cash</label></div></div>`).join('')
+    + '<p class="note">Tick Cash for anything you would have to pay in cash if cards and UPI stopped.</p>';
+  $('#f-buffer').value = f.buffer ?? 20;
+  $('#f-cash').value = f.have_cash ?? '';
+  $('#f-bank2').value = f.have_bank2 ?? '';
+  updateFund();
+}
+function updateFund() {
+  const c = fundCalc(), f = state.fund, hc = num(f.have_cash), hb = num(f.have_bank2);
+  $('#f-total').textContent = fmt(c.total);
+  $('#f-split').textContent = c.base ? `Monthly costs ${fmt(c.base)} + buffer ${fmt(c.buffer)}. Of this, ${fmt(c.cash)} should be cash at home.` : 'Fill in the amounts above.';
+  const pct = c.total ? Math.min(100, Math.round((hc + hb) / c.total * 100)) : 0;
+  $('#f-meter').style.width = pct + '%';
+  $('#f-status').innerHTML = !c.total ? '' :
+    `<b>${pct}% of your fund is set aside.</b> ` + (hc >= c.cash ? 'Cash at home covers the cash-only bills.' : `Cash at home is ${fmt(c.cash - hc)} short of the cash-only bills.`);
+  updateSupplies();
+}
+$('#ready').addEventListener('input', e => {
+  const t = e.target, d = t.dataset;
+  if (d.fa) state.fund.amt = { ...state.fund.amt, [d.fa]: t.value };
+  else if (d.fc) state.fund.cash = { ...state.fund.cash, [d.fc]: t.checked };
+  else if (d.f) state.fund[d.f] = t.value;
+  else return;
+  updateFund(); later('fund', () => save('fund', state.fund));
+});
+
+/* ---------- READY: supplies ---------- */
+const SUP = [
+  { id: 'cash', t: 'Cash at home', days: 30, note: 'Your cash-only bills from the 1-month fund, scaled to these days.' },
+  { id: 'water', t: 'Drinking water (litres)', days: 7, note: '3 litres per person a day. Matters most if power or pumps fail.' },
+  { id: 'food', t: 'Food that keeps (days)', days: 14, note: 'Rice, dal, oats, tins, dry snacks: things you can cook with little power.' },
+  { id: 'meds', t: 'Regular medicines (days)', days: 30, note: 'Pharmacies may take only cash, or close.' }
+];
+const KIT = ['Torch with spare batteries', 'First-aid kit', 'Power bank, kept charged', 'Battery or wind-up radio', 'Printed emergency sheet', 'Copies of prescriptions and spare glasses', 'Vehicle fuel tank at least half full', 'Cash in small notes and coins'];
+const supDays = it => num(state.supplies.days[it.id] ?? it.days);
+function supTarget(it) {
+  const s = state.supplies, people = (num(s.adults) + num(s.kids)) || 1, d = supDays(it);
+  if (it.id === 'cash') { const c = fundCalc().cash; return c ? c * d / 30 : null; }
+  if (it.id === 'water') return people * 3 * d;
+  return d;
+}
+function renderSupplies() {
+  const s = state.supplies;
+  $('#s-adults').value = s.adults ?? ''; $('#s-kids').value = s.kids ?? '';
+  $('#sup-rows').innerHTML = SUP.map(it => `<div class="card sup">
+    <h3 style="margin-top:0">${esc(it.t)}</h3><p class="note">${esc(it.note)}</p>
+    <div class="grid2">
+      <div><label for="sd-${it.id}">Days to cover</label><input id="sd-${it.id}" data-sd="${it.id}" type="number" min="0" inputmode="numeric" value="${esc(supDays(it))}"></div>
+      <div><label for="sh-${it.id}">You have</label><input id="sh-${it.id}" data-sh="${it.id}" type="number" min="0" inputmode="decimal" value="${esc(s.have[it.id] ?? '')}"></div>
+    </div>
+    <p class="target" id="st-${it.id}"></p><div class="meter" aria-hidden="true"><i id="sm-${it.id}" style="width:0"></i></div></div>`).join('');
+  $('#sup-kit').innerHTML = KIT.map((k, i) => `<label class="kit"><input type="checkbox" data-kit="${i}" ${s.kit[i] ? 'checked' : ''}> ${esc(k)}</label>`).join('');
+  updateSupplies();
+}
+function updateSupplies() {
+  if (!$('#st-cash')) return;
+  for (const it of SUP) {
+    const tg = supTarget(it), have = num(state.supplies.have[it.id]);
+    $('#st-' + it.id).textContent = tg == null ? 'Fill in the 1-month fund to get a cash target.' : `Target: ${fmt(tg)} · you have ${fmt(have)}`;
+    $('#sm-' + it.id).style.width = (tg ? Math.min(100, Math.round(have / tg * 100)) : 0) + '%';
+  }
+}
+$('#ready').addEventListener('input', e => {
+  const t = e.target, d = t.dataset, s = state.supplies;
+  if (d.s) s[d.s] = t.value;
+  else if (d.sd) s.days = { ...s.days, [d.sd]: t.value };
+  else if (d.sh) s.have = { ...s.have, [d.sh]: t.value };
+  else if (d.kit) s.kit = { ...s.kit, [d.kit]: t.checked };
+  else return;
+  updateSupplies(); later('supplies', () => save('supplies', state.supplies));
+});
+
+/* ---------- CHECK: offline rule-based message check ---------- */
+const FLAGS = [
+  [/\b(otp|one[-\s]?time (password|code)|verification code|pin)\b/i, 'Asks about an OTP, PIN or code. No genuine bank or company asks for these.'],
+  [/(safe|secure|new|holding) account|move (your )?(money|funds)|transfer (your )?(money|funds)/i, 'Talks about moving money to another or "safe" account. This is a classic scam.'],
+  [/anydesk|teamviewer|quick ?support|rustdesk|screen ?shar|remote (access|support)|\.apk\b/i, 'Asks you to install an app, or use a remote-access or screen-sharing app.'],
+  [/\b(urgent|immediately|within \d+\s*(min|hour|hr)|today only|last chance|expire[sd]?|suspend(ed)?|frozen|freeze|block(ed)?|deactivat)/i, 'Uses urgency or threats ("frozen", "within 2 hours") to rush you.'],
+  [/https?:\/\/|www\.|bit\.ly|tinyurl|t\.co\/|\.(xyz|top|click|link|info|live|shop)\b/i, 'Contains a link. Never use links in unexpected messages. Go to the official app or site yourself, or inspect it in Link.'],
+  [/\bkyc\b|update (your )?(pan|aadhaar|details|kyc)|re-?verify|verify (your )?(account|identity)/i, 'Asks you to "verify" or update KYC details through the message.'],
+  [/gift ?card|itunes|google play card|steam card|voucher code/i, 'Asks for payment in gift cards or vouchers.'],
+  [/crypto|bitcoin|usdt|btc|wallet address|guaranteed (return|profit)|double your/i, 'Mentions crypto payments or guaranteed returns.'],
+  [/lottery|you (have )?won|prize|reward points? (expir|redeem)|refund (is )?(pending|approved)|cashback|compensation/i, 'Offers a prize, refund or compensation you weren\'t expecting.'],
+  [/arrest|police|customs|court|digital arrest|cbi|narcotics|parcel (seized|held)/i, 'Threatens police, customs or legal action. Real agencies don\'t demand payment by phone.'],
+  [/(mom|mum|dad|son|daughter|beta|it'?s me).{0,40}(new number|lost (my )?phone|need money|send money)/i, 'A "family member" on a new number asking for money. Call them on their old number or ask your code word.'],
+  [/\b(click|call|reply|whatsapp) (here|now|this number|on)\b/i, 'Pushes you to click, call or reply right away.'],
+  [/outage|system (down|upgrade|maintenance)|server (issue|down)/i, 'Uses an outage or "system upgrade" as the reason. Expect this kind of scam during real outages.'],
+  [/part[-\s]?time|work from home|daily (income|earning)|like (videos|posts)|task.{0,20}(earn|commission)/i, 'Offers easy money for simple tasks. This is how task scams start.'],
+  [/scan (the |this )?qr|qr code.{0,30}(receive|get) (money|payment)/i, 'Asks you to scan a QR code to receive money. You never scan or enter a PIN to receive.']
+];
+$('#scam-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = $('#scam-text').value.trim(), out = $('#scam-out');
+  if (!text) { $('#scam-msg').textContent = 'Paste a message first.'; return; }
+  $('#scam-msg').textContent = '';
+  const hits = FLAGS.filter(f => f[0].test(text)).map(f => f[1]);
+  const v = hits.length >= 2 ? ['Likely scam', 'var(--claret)'] : hits.length === 1 ? ['Suspicious', 'var(--amber)'] : ['No obvious red flags', 'var(--teal)'];
+  out.innerHTML = `<div class="card verdict" style="--v:${v[1]}"><span class="tag">${v[0]}</span>
+    ${hits.length ? `<h3>Red flags found</h3><ul>${hits.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+    <p class="note">${hits.length ? 'Don\'t reply, click or call back on any number in it. Contact the organisation through its official app or the number on your card.' : 'This is a simple keyword check, so it misses clever scams. If money or a code is involved, still contact the organisation yourself, or tap Ask AI above.'}</p></div>`;
+});
+$('#scam-clear').addEventListener('click', () => { $('#scam-text').value = ''; $('#scam-out').innerHTML = ''; $('#scam-msg').textContent = ''; $('#att-note').textContent = ''; document.querySelectorAll('[data-att]').forEach(c => { c.checked = false; }); $('#ai-pick').hidden = true; $('#ask-ai').setAttribute('aria-expanded', 'false'); });
+
+/* ---------- CHECK: ask an AI app ---------- */
+// Opens the user's own app or website with the question in the link (?q=). AIGeddon sends nothing itself.
+// Gemini has no such link, so its button copies the question to paste. Every button also copies it as a backup.
+// A link can't carry files, so attachments are added in the app.
+const AI_URL = { chatgpt: 'https://chatgpt.com/?q=', claude: 'https://claude.ai/new?q=', copilot: 'https://copilot.microsoft.com/?q=', gemini: null };
+const AI_NAME = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot' };
+const MAX_Q = 6000; // longer links get cut off by some phones and servers
+const ATT = { shots: 'screenshots', video: 'still pictures from a video', voice: 'a voice note' };
+const atts = () => [...document.querySelectorAll('[data-att]:checked')].map(c => ATT[c.dataset.att]);
+function aiPrompt(text) {
+  const where = country() === 'XX' ? '' : ` I'm in ${COUNTRIES[country()][0]}.`;
+  const a = atts();
+  return `Is this a scam, spam or phishing attempt?${where}${a.length ? ` I'll also attach ${a.join(' and ')}.` : ''}
+
+What I received:
+"""
+${text || '(see my attachments)'}
+"""
+
+Answer in this order:
+1. Verdict on the first line: SCAM, PHISHING, SPAM, SUSPICIOUS or LOOKS GENUINE.
+2. The red flags, quoting the exact words or details.
+3. If money, payments, OTPs, KYC, investments, a job or a family emergency are involved: exactly how this would take my money or my accounts.
+4. Any signs it was made with AI (cloned voice, deepfake video, AI-written text), and how sure you can be. Judge mainly by what I'm being asked to do.
+5. What I should do now, and what I must not do. Don't open any links in it.`;
+}
+document.querySelectorAll('[data-att]').forEach(c => c.addEventListener('change', () => {
+  $('#att-note').textContent = document.querySelector('[data-att=voice]').checked
+    ? 'Claude can\'t listen to voice notes yet; ChatGPT may. If the app can\'t play it, type out what was said in the box above.' : '';
+}));
+$('#ask-ai').addEventListener('click', () => {
+  const pick = $('#ai-pick'), btn = $('#ask-ai');
+  if (pick.hidden && !$('#scam-text').value.trim() && !atts().length) { $('#scam-msg').textContent = 'Paste the message, or tick what you\'ll attach.'; return; }
+  pick.hidden = !pick.hidden;
+  btn.setAttribute('aria-expanded', String(!pick.hidden));
+  $('#scam-msg').textContent = '';
+  if (!pick.hidden) pick.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+});
+document.querySelectorAll('.ask a').forEach(a => a.addEventListener('click', e => {
+  const text = $('#scam-text').value.trim(), msg = $('#scam-msg');
+  if (!text && !atts().length) { e.preventDefault(); msg.textContent = 'Paste the message, or tick what you\'ll attach.'; return; }
+  const full = aiPrompt(text), base = AI_URL[a.dataset.ai], name = AI_NAME[a.dataset.ai];
+  let note;
+  if (!base) {
+    copy(full);
+    note = `Question copied. In ${name}, long-press the message box and tap Paste. `;
+  } else if (encodeURIComponent(full).length > MAX_Q) {
+    a.href = base + encodeURIComponent(aiPrompt('(It is long, so I will paste it in my next message.)'));
+    copy(text);
+    note = `The message is long, so it was copied instead. Paste it into ${name}. `;
+  } else {
+    a.href = base + encodeURIComponent(full);
+    copy(full);
+    note = `If ${name} opens with an empty box, paste: the question is copied. `;
+  }
+  const mine = [...document.querySelectorAll('[data-att]:checked')].map(c => ({ shots: 'screenshots', video: 'video pictures', voice: 'voice note' })[c.dataset.att]);
+  msg.textContent = note + (mine.length ? 'Now add your ' + mine.join(' and ') + ' in the app with its + button.' : '');
+}));
+
+// Video to still pictures, on this phone.
+let frames = [];
+async function grabFrames(file, n = 4) {
+  const v = document.createElement('video'), url = URL.createObjectURL(file);
+  v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+  const until = (ev, ms) => new Promise((ok, bad) => { v['on' + ev] = ok; v.onerror = () => bad(new Error('unreadable')); setTimeout(() => bad(new Error('timeout')), ms); });
+  try {
+    await until('loadeddata', 15000);
+    const d = v.duration;
+    if (!isFinite(d) || !d || !v.videoWidth) throw new Error('no picture');
+    const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas');
+    c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const seek = until('seeked', 8000); v.currentTime = d * (i + 0.5) / n; await seek;
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.85));
+      if (!blob) throw new Error('no picture');
+      out.push(new File([blob], `video-picture-${i + 1}.jpg`, { type: 'image/jpeg' }));
+    }
+    return out;
+  } finally { URL.revokeObjectURL(url); v.removeAttribute('src'); }
+}
+$('#v-file').addEventListener('change', async e => {
+  const f = e.target.files[0], msg = $('#frames-msg');
+  $('#frames').querySelectorAll('img').forEach(i => URL.revokeObjectURL(i.src));
+  $('#frames').innerHTML = ''; $('#frames-act').hidden = true; frames = [];
+  if (!f) return;
+  msg.textContent = 'Taking pictures…';
+  try {
+    frames = await grabFrames(f);
+    $('#frames').innerHTML = frames.map((x, i) => `<img src="${URL.createObjectURL(x)}" alt="Picture ${i + 1} from the video">`).join('');
+    $('#frames-act').hidden = false;
+    document.querySelector('[data-att=video]').checked = true;
+    msg.textContent = '';
+  } catch (err) {
+    console.warn(err);
+    msg.textContent = 'This phone couldn\'t read that video. Take screenshots of it instead.';
+  }
+});
+$('#frames-save').addEventListener('click', async () => {
+  const msg = $('#frames-msg');
+  // The share sheet lets iPhones save to Photos; otherwise download the files.
+  if (navigator.canShare?.({ files: frames })) {
+    try { await navigator.share({ files: frames }); return; }
+    catch (err) { if (err.name === 'AbortError') return; console.warn(err); }
+  }
+  for (const x of frames) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(x); a.download = x.name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+  msg.textContent = 'Saved to your downloads. Attach them in the app from Files.';
+});
+
+/* ---------- CHECK: link inspector (never opens the link) ---------- */
+const SHORT = new Set('bit.ly bitly.com tinyurl.com t.co goo.gl is.gd v.gd cutt.ly rb.gy shorturl.at ow.ly buff.ly rebrand.ly t.ly s.id tiny.cc shorte.st'.split(' '));
+const BAD_TLD = new Set('xyz top click link live shop buzz rest cfd sbs icu cyou monster quest online site support info vip win loan work bond fun store club'.split(' '));
+const SUFFIX2 = new Set('co.in org.in net.in gov.in nic.in ac.in bank.in firm.in gen.in ind.in co.uk org.uk gov.uk ac.uk com.au net.au org.au gov.au co.nz govt.nz org.nz com.sg gov.sg edu.sg co.ae gov.ae ac.ae com.ae net.ae org.ae com.br co.jp co.za com.hk com.my com.pk com.sa gov.sa com.qa gov.qa'.split(' '));
+// key: [display name, official registered domains, global brand with country domains?]
+const BRANDS = {
+  sbi: ['SBI', ['sbi.co.in', 'sbicard.com', 'onlinesbi.sbi', 'bank.sbi']], hdfc: ['HDFC', ['hdfcbank.com', 'hdfc.com', 'hdfclife.com', 'hdfcergo.com', 'hdfcsec.com']],
+  icici: ['ICICI', ['icicibank.com', 'icicidirect.com', 'iciciprulife.com', 'icicilombard.com']], axis: ['Axis Bank', ['axisbank.com', 'axisdirect.in']],
+  kotak: ['Kotak', ['kotak.com', 'kotaksecurities.com']], paytm: ['Paytm', ['paytm.com', 'paytmbank.com']], phonepe: ['PhonePe', ['phonepe.com']],
+  flipkart: ['Flipkart', ['flipkart.com']], amazon: ['Amazon', ['amazon.com'], 1], paypal: ['PayPal', ['paypal.com', 'paypal.me'], 1],
+  apple: ['Apple', ['apple.com', 'icloud.com'], 1], icloud: ['Apple', ['icloud.com', 'apple.com']], google: ['Google', ['google.com', 'youtube.com', 'gmail.com'], 1],
+  microsoft: ['Microsoft', ['microsoft.com', 'live.com', 'office.com', 'microsoftonline.com', 'outlook.com'], 1], netflix: ['Netflix', ['netflix.com'], 1],
+  whatsapp: ['WhatsApp', ['whatsapp.com', 'whatsapp.net', 'wa.me']], emiratesnbd: ['Emirates NBD', ['emiratesnbd.com']], adcb: ['ADCB', ['adcb.com']],
+  bankfab: ['FAB', ['bankfab.com']], mashreq: ['Mashreq', ['mashreq.com', 'mashreqbank.com']], chase: ['Chase', ['chase.com', 'jpmorgan.com', 'jpmorganchase.com']],
+  wellsfargo: ['Wells Fargo', ['wellsfargo.com']], bankofamerica: ['Bank of America', ['bankofamerica.com', 'bofa.com']], citi: ['Citi', ['citi.com', 'citibank.com']],
+  capitalone: ['Capital One', ['capitalone.com']], americanexpress: ['American Express', ['americanexpress.com', 'aexp.com']], amex: ['American Express', ['americanexpress.com', 'aexp.com']],
+  irs: ['the IRS', ['irs.gov']], incometax: ['Income Tax India', ['incometax.gov.in']], uidai: ['UIDAI (Aadhaar)', ['uidai.gov.in']], aadhaar: ['UIDAI (Aadhaar)', ['uidai.gov.in']],
+  epfo: ['EPFO', ['epfindia.gov.in']], indiapost: ['India Post', ['indiapost.gov.in']], usps: ['USPS', ['usps.com']], dhl: ['DHL', ['dhl.com'], 1], fedex: ['FedEx', ['fedex.com'], 1]
+};
+const GOV = /\.(gov|gov\.in|nic\.in|gov\.ae|gov\.uk|gov\.au|gov\.sg|govt\.nz|gc\.ca|bank\.in)$/;
+function regDomain(host) {
+  const p = host.split('.');
+  if (p.length <= 2) return host;
+  return SUFFIX2.has(p.slice(-2).join('.')) ? p.slice(-3).join('.') : p.slice(-2).join('.');
+}
+const unleet = s => s.replace(/rn/g, 'm').replace(/vv/g, 'w').replace(/0/g, 'o').replace(/1/g, 'l').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't');
+function brandIn(h) {
+  const tokens = h.split(/[.-]/);
+  return Object.keys(BRANDS).find(b => tokens.includes(b) || (b.length >= 5 && h.includes(b)));
+}
+function officialFor(b, host, reg) {
+  const [, doms, global] = BRANDS[b];
+  if (doms.includes(reg) || (b === 'sbi' && /\.sbi$/.test(host)) || /\.bank\.in$/.test(host)) return true;
+  return !!global && new RegExp('^' + b + '\\.(com?\\.)?[a-z]{2,3}$').test(reg);
+}
+function inspectLink(raw) {
+  raw = raw.trim().replace(/^[<("']+|[>)"'.,]+$/g, '');
+  let u;
+  try { u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : 'http://' + raw); } catch { return null; }
+  if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) return null;
+  const host = u.hostname.toLowerCase().replace(/\.$/, ''), ip = /^\d+\.\d+\.\d+\.\d+$|^\[/.test(host);
+  const reg = ip ? host : regDomain(host), tld = host.split('.').pop();
+  const bad = [], warn = [], good = [];
+  if (/[^\x00-\x7f]/.test(raw) || host.includes('xn--')) bad.push('Uses look-alike foreign letters (for example a Cyrillic "а" in place of "a").');
+  if (u.username || /^[^/]*@/.test(raw.replace(/^[a-z]+:\/\//i, ''))) bad.push('Has an "@" in the address. Everything before it is ignored; the real site comes after it.');
+  if (ip) bad.push('Uses a bare number address instead of a name. Real banks never do.');
+  const b = Object.keys(BRANDS).find(k => BRANDS[k][1].includes(reg)) || brandIn(host);
+  if (b && !officialFor(b, host, reg)) bad.push(`Mentions ${BRANDS[b][0]}, but the real site is ${reg}, which isn't ${BRANDS[b][0]}'s.`);
+  const lb = !b && brandIn(unleet(host));
+  if (lb && !officialFor(lb, host, reg)) bad.push(`Looks like ${BRANDS[lb][0]} with letters swapped for numbers or look-alikes.`);
+  if (SHORT.has(host)) warn.push('A shortened link hides the real destination. Don\'t open it from a message.');
+  if (BAD_TLD.has(tld)) warn.push(`Ends in ".${tld}", which is cheap and common in scams.`);
+  if (u.protocol === 'http:' && /^http:/i.test(raw)) warn.push('Not encrypted (http, not https).');
+  if ((reg.match(/-/g) || []).length >= 2) warn.push('Lots of hyphens in the name, common in fake sites.');
+  if (host.split('.').length - reg.split('.').length >= 3) warn.push('Many parts before the real name: a trick to make the start look familiar.');
+  const official = b && officialFor(b, host, reg);
+  if (official) good.push(`This is a ${BRANDS[b][0]} address.`);
+  if (GOV.test(host)) good.push(/\.bank\.in$/.test(host) ? 'Ends in .bank.in, a name only Indian banks can register.' : 'Government address, which ordinary people can\'t register.');
+  if (!official && !good.length && /login|signin|verify|update|secure|kyc|wallet|reward|refund|claim|bonus|unlock/i.test(u.pathname + host)) warn.push('Uses words like "verify", "login" or "refund": normal on a real site, a warning on an unknown one.');
+  const score = bad.length * 2 + warn.length;
+  const v = score >= 2 ? ['Likely fake', 'var(--claret)'] : score === 1 ? ['Be careful', 'var(--amber)'] : good.length ? ['Looks genuine', 'var(--teal)'] : ['No obvious red flags', 'var(--teal)'];
+  return { host, reg, bad, warn, good, v };
+}
+$('#link-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const raw = $('#link-text').value, r = raw.trim() && inspectLink(raw);
+  if (!r) { $('#link-msg').textContent = raw.trim() ? 'That doesn\'t look like a web link.' : 'Paste a link first.'; $('#link-out').innerHTML = ''; return; }
+  $('#link-msg').textContent = '';
+  const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+  $('#link-out').innerHTML = `<div class="card verdict" style="--v:${r.v[1]}"><span class="tag">${r.v[0]}</span>
+    <p>Real website: <b class="real">${esc(r.reg)}</b>${r.host !== r.reg ? `<br><span class="note">Full name: ${esc(r.host)}</span>` : ''}</p>
+    ${r.bad.length || r.warn.length ? `<h3>Red flags</h3><ul>${li(r.bad)}${li(r.warn)}</ul>` : ''}
+    ${r.good.length ? `<h3>Good signs</h3><ul>${li(r.good)}</ul>` : ''}
+    <p class="note">Even a genuine-looking link can be a copy. For banks and payments, type the address yourself or use the official app.</p></div>`;
+});
+$('#link-clear').addEventListener('click', () => { $('#link-text').value = ''; $('#link-out').innerHTML = ''; $('#link-msg').textContent = ''; });
+
+/* ---------- CHECK: passwords ---------- */
+const WORDS = [...new Set(`able acid aged also area army away baby back bake ball band bank barn base bath bead beam bean bear beef bell belt bend best bike bird bite blue boat body bold bolt bone book boot born boss bowl brave bread brick brief broad brush bulb bunch burst cabin cable cake calm camel camp candy cane card cargo carpet carrot cart case cash cast cave cedar chain chair chalk charm chart chef chess chest chief chili chip city clay clean clerk cliff climb clock cloud clown coach coal coast coat cocoa code coin cold comet coral corn cotton couch cover cozy crab craft crane crisp crowd crown cube cup curry curve cycle daisy dance dawn deer delta denim desk dial diary dice dish dock doll dome door dough dove dragon drama dream dress drift drill drum duck dune dust eagle earth easel echo edge eight elbow elder ember empty energy engine epic equal event exact extra fable face fair falcon fame fancy farm feast fence ferry fever fiber field fifty film final fire fish flag flame flash fleet flint float flock flood floor flour flute foam focus fog folk forest fork fort fossil fox frame fresh frog frost fruit fudge fuel funny gadget game garden garlic gate gem ghost giant gift ginger glass globe glove glue goat gold golf goose grape grass gravel green grid grill guard guest guide guitar habit hammer hand harbor harp hawk hazel heart hedge helmet herb hero hill hinge hobby honey hood hook horse hotel house humble hunt husky icon igloo inch index ink input iron island ivory jacket jade jam jar jazz jeans jelly jewel jog juice jump jungle kayak kettle key kick kite kitten kiwi knee knife knot koala label ladder lake lamp lane laser latch lava lawn layer leaf lemon lens level lever light lily lime linen lion list llama lobby lock lodge logic lotus lucky lunar lunch magnet mango maple marble march market mask meadow medal melon memo menu metal meteor mild milk mint mirror mist model monkey moon moose motor mount mouse mud mule music nail name navy nest net noble noodle north note novel nut oak oasis ocean olive omega onion opal open orbit orange orchid otter oven owl ozone paddle page paint palm panda paper park parrot pasta patch path peach pearl pebble pecan pedal pen pencil pepper piano pickle pilot pine pink pipe pizza plain planet plant plate plum poem polar pond pony poppy porch potato power prism prize pulse pump puppy purple puzzle quail quart queen quest quick quiet quilt rabbit radar radio raft rain ramp ranch raven razor ready reef relay rhyme ribbon rice ridge ring river road robin robot rock rocket roof room rope rose round royal ruby rug ruler saddle sail salad salt sand satin scarf scout sea seal seed shade shark sheep shell shield ship shirt shoe shore silk silver siren sketch skate ski sky slate sled slope smile snake snow soap sock sofa solar song soup space spark spice spider spoon spray spring spruce square squid stage stamp star steam steel stem step stone storm story stove straw stream street sugar suit summer sun swan sweet swift table tablet taco tail tango tea teal tent thorn thread tiger tile timber toast token tomato tool topaz torch tower toy track trail train tree trend tribe trophy truck tulip tuna tunnel turtle twig uncle unit urban valley vapor vase velvet violet violin vivid voice volcano wafer wagon walnut walrus water wave wax wheat wheel whale willow wind window wing winter wire wizard wolf wood wool yacht yard yarn yeti yoga yogurt zebra zero zinc zone`.split(/\s+/))];
+const WORDSET = new Set(WORDS);
+const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?-_+=';
+// Uniform random index below n (rejection sampling, no modulo bias).
+function rnd(n) { const lim = Math.floor(2 ** 32 / n) * n, a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= lim); return a[0] % n; }
+const PHRASE_WORDS = 7, CHAR_LEN = 20;
+function crackTime(bits) {
+  const s = 2 ** (bits - 1) / 1e9; // average guesses at a billion a second
+  const units = [[1, 'second'], [60, 'minute'], [3600, 'hour'], [86400, 'day'], [2629800, 'month'], [31557600, 'year']];
+  if (s < 1) return 'instantly';
+  if (s > 31557600 * 1e6) return 'more than a million years';
+  if (s > 31557600 * 100) return 'centuries';
+  const [d, n] = units.filter(u => s >= u[0]).pop(), v = Math.round(s / d);
+  return 'about ' + v + ' ' + n + (v === 1 ? '' : 's');
+}
+const rate = bits => bits <= 30 ? ['Very weak', 'var(--claret)'] : bits < 40 ? ['Weak', 'var(--claret)'] : bits < 60 ? ['Fair', 'var(--amber)'] : bits < 75 ? ['Strong', 'var(--teal)'] : ['Very strong', 'var(--teal)'];
+function generate() {
+  const words = document.querySelector('input[name=gen]:checked').value === 'words';
+  const pw = words ? Array.from({ length: PHRASE_WORDS }, () => WORDS[rnd(WORDS.length)]).join('-') : Array.from({ length: CHAR_LEN }, () => CHARS[rnd(CHARS.length)]).join('');
+  const bits = words ? PHRASE_WORDS * Math.log2(WORDS.length) : CHAR_LEN * Math.log2(CHARS.length);
+  $('#gen-out').textContent = pw;
+  $('#gen-note').textContent = `${Math.round(bits)} bits of randomness. Guessing it at a billion tries a second would take ${crackTime(bits)}. Made on this phone, never sent.`;
+}
+document.querySelectorAll('input[name=gen]').forEach(r => r.addEventListener('change', generate));
+$('#gen-new').addEventListener('click', generate);
+$('#gen-copy').addEventListener('click', e => copy($('#gen-out').textContent, e.target));
+const COMMON = new Set('password 123456 123456789 12345678 12345 1234567 1234567890 qwerty abc123 111111 123123 iloveyou admin welcome monkey dragon letmein football baseball cricket sunshine princess master shadow superman 000000 654321 qwerty123 1q2w3e4r 1qaz2wsx zaq12wsx passw0rd p@ssw0rd password1 password123 india123 india@123 welcome123 admin123 test123 secret login trustno1 starwars hello123 freedom whatever qazwsx computer krishna sairam omsairam'.split(' '));
+function pwCheck(p) {
+  const tips = [], low = p.toLowerCase();
+  const leet = low.replace(/[@4]/g, 'a').replace(/3/g, 'e').replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/[$5]/g, 's').replace(/7/g, 't');
+  if (COMMON.has(low) || COMMON.has(leet)) return { bits: 3, tips: ['This is on every attacker\'s list. It would be guessed instantly.'] };
+  let pool = 0;
+  if (/[a-z]/.test(p)) pool += 26; if (/[A-Z]/.test(p)) pool += 26; if (/\d/.test(p)) pool += 10; if (/[^a-zA-Z0-9]/.test(p)) pool += 33;
+  let bits = p.length * Math.log2(pool || 1);
+  const parts = low.split(/[^a-z]+/).filter(Boolean);
+  // Word phrases fall to dictionary attacks: score them by word count, not letters.
+  if (parts.length >= 3 && /^[a-z]+([^a-z0-9]+[a-z]+)+[^a-z]*$/i.test(p)) bits = Math.min(bits, parts.length * (parts.every(w => WORDSET.has(w)) ? Math.log2(WORDS.length) : 14.3) + 2);
+  if (/(.)\1{2,}/.test(p)) { bits -= 8; tips.push('Repeated characters (like "aaa") are easy to guess.'); }
+  if (/(abc|bcd|cde|123|234|345|456|567|678|789|890|qwe|wer|asd|sdf|zxc)/i.test(p)) { bits -= 10; tips.push('Contains a sequence or keyboard pattern.'); }
+  if (/(19|20)\d\d/.test(p)) { bits -= 6; tips.push('Contains a year. Birth years and anniversaries are tried early.'); }
+  if ([...COMMON].some(c => c.length >= 5 && leet.includes(c))) { bits -= 12; tips.push('Contains a very common password.'); }
+  if (/^[A-Za-z]+[\d!@#$%&*.]{0,5}$/.test(p) && p.length < 14) { bits = Math.min(bits, 30); tips.push('A word plus a few numbers or symbols is the first thing attackers try.'); }
+  if (p.length < 12) tips.push('Use at least 12 characters, or better, 6 or more random words.');
+  return { bits: Math.max(bits, 1), tips };
+}
+$('#pw-form').addEventListener('submit', e => e.preventDefault());
+$('#pw-text').addEventListener('input', () => {
+  const p = $('#pw-text').value;
+  if (!p) { $('#pw-out').innerHTML = ''; $('#pw-meter').style.width = '0'; return; }
+  const { bits, tips } = pwCheck(p), r = rate(bits);
+  $('#pw-meter').style.width = Math.min(100, Math.round(bits / 80 * 100)) + '%';
+  $('#pw-meter').style.background = r[1];
+  $('#pw-out').innerHTML = `<p><b style="color:${r[1]}">${r[0]}</b> · guessed ${crackTime(bits).replace(/^(?!instantly)/, 'in ')} at a billion tries a second.</p>${tips.length ? `<ul>${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
+});
+$('#pw-show').addEventListener('change', e => { $('#pw-text').type = e.target.checked ? 'text' : 'password'; });
+
+/* ---------- CHECK: scam guide ---------- */
+// [title, how it works, warning signs, what to do]
+const SCAMS = [
+  ['"Digital arrest" and fake police', 'A caller posing as police, CBI, customs or a court says your ID is linked to drugs or money laundering. They keep you on a video call for hours and demand money to "verify" or "clear" your funds.', ['Video call from a "police station" or "courtroom"', 'Told to stay on the call and tell no one', 'Asked to transfer money for "checking"'], 'Hang up. No agency arrests or questions anyone by video call, or asks for money to clear your name. Report it, and tell your family.'],
+  ['KYC update or "account blocked"', 'An SMS, email or call says your account, card or SIM will be blocked unless you update KYC through a link or app.', ['A link or app to install', 'A deadline of hours', 'Asks for OTP, card number or PIN'], 'Ignore the link. Open your bank\'s own app, or visit a branch. Banks don\'t block accounts by SMS.'],
+  ['Fake customer care', 'You search for a helpline and call a number from a fake listing or social media post. The "agent" asks you to install a remote-access app or share an OTP to "process your refund".', ['Number found in search results or a social post', 'Asks you to install AnyDesk, TeamViewer or similar', 'Refund needs you to pay or enter a PIN'], 'Only use numbers from the official app or site, the back of your card, or Bank lines in this app.'],
+  ['Voice clone: a family emergency', 'A call or voice note in a relative\'s voice: an accident, an arrest, a lost phone, they need money now. AI can copy a voice from a short clip.', ['New or unknown number', 'Panic and secrecy', 'Unusual way to pay'], 'Hang up and call them on their usual number. Ask for your family code word.'],
+  ['Part-time job and task scams', 'You\'re paid small amounts to like videos or rate hotels. Then come "prepaid tasks" where you deposit money to earn more, and the deposits keep growing.', ['Unasked-for WhatsApp or Telegram job offer', 'Pay first to earn', 'Earnings you can see but can\'t withdraw'], 'Stop. Real jobs never ask you to pay. Don\'t send more to "unlock" earnings.'],
+  ['Investment and trading groups', 'A WhatsApp or Telegram group with "experts" and a trading app showing big profits. Withdrawals are blocked until you pay "tax" or "fees".', ['Guaranteed or very high returns', 'App not from a regulated broker', 'Pressure to invest more quickly'], 'Check the firm on your regulator\'s register (SEBI in India, SCA in UAE, SEC or FINRA in the US). Never pay to withdraw.'],
+  ['QR code to "receive money"', 'A buyer on a marketplace sends a QR code so you can "receive payment". Scanning it and entering your PIN sends money to them.', ['Asked to scan to receive', 'Asked to enter your UPI PIN to get money'], 'You never scan a code or enter a PIN to receive money. Refuse.'],
+  ['SIM swap', 'A scammer gets your number moved to their SIM, using leaked details or a fake request, then receives your OTPs and resets your accounts.', ['Your phone suddenly has no service', 'An unexpected "SIM changed" message', 'A flood of calls or messages, to distract you'], 'Act fast: Crisis → I\'ve been hit → SIM stopped working.'],
+  ['Parcel and customs', 'An SMS about a failed delivery or a customs fee with a link, or a call saying a parcel in your name contains drugs.', ['Small fee by link', 'Threats about illegal items'], 'Track parcels only on the courier\'s own site. Customs don\'t call you for payment.'],
+  ['Bill disconnection', 'An SMS says your electricity or gas will be cut tonight: "call this officer". The officer asks for payment or an app install.', ['Personal mobile number for an "officer"', 'Same-night deadline'], 'Check your bill in the provider\'s official app or website.'],
+  ['Romance and "pig butchering"', 'An online friend builds trust over weeks, then introduces a great investment or asks for help with money.', ['Never meets you or video calls', 'Talks about crypto or trading early', 'A sudden crisis that needs money'], 'Never send money to someone you haven\'t met in person. Stop and talk to someone you trust.'],
+  ['Fake outage relief', 'During a real outage, messages offer refunds, compensation or help with failed payments, or ask you to "re-verify" your account.', ['Arrives during the outage', 'Link or form asking for card details'], 'Real refunds arrive automatically or in the official app. Ignore the message.'],
+  ['Instant loan apps', 'An app gives a quick loan, copies your contacts and photos, then charges huge fees and threatens to shame you to your contacts.', ['Asks for access to contacts and photos', 'Lender not regulated', 'Fees far above what you agreed'], 'Use only regulated lenders. Report harassment to police and don\'t pay extortion.'],
+  ['Tech support pop-up', 'A pop-up says your device is infected and to call "Microsoft" or "Apple". They take remote control and then fake a refund to get your bank login.', ['Loud alarm or full-screen warning', 'A phone number to call'], 'Close the browser. Never call numbers in pop-ups.']
+];
+$('#scam-lib').innerHTML = SCAMS.map(([t, how, signs, todo]) => `<details class="acc"><summary>${esc(t)}</summary>
+  <p>${esc(how)}</p><h4>Warning signs</h4><ul>${signs.map(s => `<li>${esc(s)}</li>`).join('')}</ul><h4>What to do</h4><p>${esc(todo)}</p></details>`).join('');
+
+/* ---------- VAULT: AES-GCM, key from passphrase via PBKDF2 ---------- */
+let vaultKey = null, vaultItems = [], vaultSalt = null, armed = null;
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => { let s = ''; for (const b of new Uint8Array(buf)) s += String.fromCharCode(b); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(pass, salt) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function sealVault() {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, vaultKey, enc.encode(JSON.stringify(vaultItems)));
+  state.vault = { v: 1, salt: b64(vaultSalt), iv: b64(iv), ct: b64(ct) };
+  save('vault', state.vault);
+}
+function lockVault() { vaultKey = null; vaultItems = []; armed = null; renderVault(); }
+function renderVault() {
+  const box = $('#vault-body');
+  if (!window.crypto?.subtle) { box.innerHTML = '<p>Encryption isn\'t available here, so the vault is switched off. Open the app from its https address.</p>'; return; }
+  if (!state.vault) {
+    box.innerHTML = `<form id="v-create"><h3 style="margin-top:0">Create your vault</h3>
+      <label for="v-pass1">Passphrase (at least 10 characters)</label><input type="password" id="v-pass1" autocomplete="new-password">
+      <label for="v-pass2">Type it again</label><input type="password" id="v-pass2" autocomplete="new-password">
+      <p class="note">Use a sentence you will remember, or make one in Check → Password. It cannot be recovered.</p>
+      <div class="row"><button type="submit">Create vault</button></div><p class="msg" id="v-msg" role="status"></p></form>`;
+    return;
+  }
+  if (!vaultKey) {
+    box.innerHTML = `<form id="v-open"><h3 style="margin-top:0">Vault is locked</h3>
+      <label for="v-pass">Passphrase</label><input type="password" id="v-pass" autocomplete="current-password">
+      <div class="row"><button type="submit">Unlock</button></div><p class="msg" id="v-msg" role="status"></p></form>`;
+    return;
+  }
+  box.innerHTML = `<div class="vhead"><h3 style="margin:0">${vaultItems.length} note${vaultItems.length === 1 ? '' : 's'}</h3>
+      <div class="row" style="margin:0"><button class="ghost small" id="v-copy" type="button">Copy all</button><button class="small" id="v-lock" type="button">Lock</button></div></div>
+    <div id="v-list" style="margin-top:8px">${vaultItems.map((it, i) => `<div class="vitem"><div class="vhead"><b>${esc(it.t)}</b>
+      <button class="small ${armed === i ? 'warn' : 'ghost'}" data-del="${i}" type="button">${armed === i ? 'Tap again to delete' : 'Delete'}</button></div><pre>${esc(it.b)}</pre></div>`).join('') || '<p class="note">No notes yet.</p>'}</div>
+    <form id="v-add"><h3>Add a note</h3>
+      <label for="vsecret-title">Title</label><input id="vsecret-title" autocomplete="off" placeholder="Family code word">
+      <label for="vsecret-body">Note</label><textarea id="vsecret-body" style="min-height:90px"></textarea>
+      <div class="row"><button type="submit">Save note</button></div><p class="msg" id="v-msg" role="status"></p></form>`;
+}
+$('#vault-body').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('#v-msg');
+  try {
+    if (f.id === 'v-create') {
+      const p1 = $('#v-pass1').value, p2 = $('#v-pass2').value;
+      if (p1.length < 10) { msg.textContent = 'Use at least 10 characters.'; return; }
+      if (p1 !== p2) { msg.textContent = 'The two passphrases differ.'; return; }
+      vaultSalt = crypto.getRandomValues(new Uint8Array(16));
+      vaultKey = await deriveKey(p1, vaultSalt); vaultItems = [];
+      await sealVault(); renderVault();
+    } else if (f.id === 'v-open') {
+      msg.textContent = 'Unlocking…';
+      vaultSalt = unb64(state.vault.salt);
+      const key = await deriveKey($('#v-pass').value, vaultSalt);
+      try {
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(state.vault.iv) }, key, unb64(state.vault.ct));
+        vaultItems = JSON.parse(dec.decode(pt)); vaultKey = key; renderVault();
+      } catch { msg.textContent = 'Wrong passphrase.'; }
+    } else if (f.id === 'v-add') {
+      const t = $('#vsecret-title').value.trim(), b = $('#vsecret-body').value.trim();
+      if (!t && !b) { msg.textContent = 'Write a title or a note.'; return; }
+      vaultItems = [...vaultItems, { t: t || 'Note', b }];
+      armed = null; await sealVault(); renderVault();
+    }
+  } catch (err) { console.warn(err); if (msg) msg.textContent = 'Something went wrong. Your saved notes are unchanged.'; }
+});
+$('#vault-body').addEventListener('click', async e => {
+  if (e.target.id === 'v-lock') return lockVault();
+  if (e.target.id === 'v-copy') return copy(vaultItems.map(it => it.t + '\n' + it.b).join('\n\n'), e.target);
+  const d = e.target.closest('[data-del]'); if (!d) return;
+  const i = Number(d.dataset.del);
+  if (armed !== i) { armed = i; return renderVault(); }
+  vaultItems = vaultItems.filter((_, j) => j !== i); armed = null;
+  try { await sealVault(); } catch (err) { console.warn(err); }
+  renderVault();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && vaultKey) lockVault(); });
+
+/* ---------- VAULT: encrypted backup and restore ---------- */
+const BKEYS = ['ready', 'crisis', 'vault', 'fund', 'supplies', 'incident', 'prefs'];
+const BTAG = 'AIGEDDON1.';
+let pending = null;
+$('#b-make').addEventListener('submit', async e => {
+  e.preventDefault();
+  const p1 = $('#b-pass1').value, p2 = $('#b-pass2').value, msg = $('#b-msg');
+  if (p1.length < 10) { msg.textContent = 'Use at least 10 characters.'; return; }
+  if (p1 !== p2) { msg.textContent = 'The two passphrases differ.'; return; }
+  try {
+    msg.textContent = 'Encrypting…';
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const body = { app: 'ai-geddon', v: 1, made: new Date().toISOString(), data: Object.fromEntries(BKEYS.map(k => [k, load(k)])) };
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await deriveKey(p1, salt), enc.encode(JSON.stringify(body)));
+    $('#b-text').value = BTAG + btoa(JSON.stringify({ s: b64(salt), i: b64(iv), c: b64(ct) }));
+    $('#b-ready').hidden = false; $('#b-pass1').value = $('#b-pass2').value = '';
+    msg.textContent = 'Backup ready. Copy it or save it as a file, and keep the passphrase somewhere safe.';
+  } catch (err) { console.warn(err); msg.textContent = 'Could not make the backup.'; }
+});
+$('#b-copy').addEventListener('click', e => copy($('#b-text').value, e.target));
+$('#b-save').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([$('#b-text').value], { type: 'text/plain' }));
+  a.download = 'aigeddon-backup-' + today() + '.txt';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+$('#b-file').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('#b-in').value = (await f.text()).trim(); resetRestore();
+});
+function resetRestore() { pending = null; $('#b-go').textContent = 'Restore'; $('#b-go').classList.remove('warn'); }
+$('#b-in').addEventListener('input', resetRestore); $('#b-rpass').addEventListener('input', resetRestore);
+$('#b-restore').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#b-rmsg');
+  if (pending) {
+    for (const k of BKEYS) {
+      if (pending.data[k] == null) localStorage.removeItem(LS + k);
+      else localStorage.setItem(LS + k, JSON.stringify(pending.data[k]));
+    }
+    location.reload();
+    return;
+  }
+  const t = $('#b-in').value.replace(/\s+/g, '');
+  if (!t.startsWith(BTAG)) { msg.textContent = 'That isn\'t an AIGeddon backup.'; return; }
+  try {
+    msg.textContent = 'Checking…';
+    const o = JSON.parse(atob(t.slice(BTAG.length)));
+    const key = await deriveKey($('#b-rpass').value, unb64(o.s));
+    let body;
+    try { body = JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(o.i) }, key, unb64(o.c)))); }
+    catch { msg.textContent = 'Wrong passphrase, or the backup text is incomplete.'; return; }
+    if (body.app !== 'ai-geddon' || !body.data) { msg.textContent = 'That isn\'t an AIGeddon backup.'; return; }
+    pending = body;
+    $('#b-go').textContent = 'Replace everything'; $('#b-go').classList.add('warn');
+    msg.textContent = `Backup from ${stamp(body.made)}. Tap "Replace everything" to swap all data on this phone for it.`;
+  } catch (err) { console.warn(err); msg.textContent = 'The backup text is damaged or incomplete.'; }
+});
+
+/* ---------- CRISIS: country numbers ---------- */
+// [name, [[label, number or site]], how to report fraud]. Verify locally; numbers change.
+const COUNTRIES = {
+  IN: ['India', [['Emergency (all services)', '112'], ['Police', '100'], ['Ambulance', '108'], ['Cyber fraud helpline', '1930'], ['Report cyber crime', 'cybercrime.gov.in']], 'Call 1930 (national cyber fraud helpline) and file at cybercrime.gov.in. Speed matters: an early report can freeze the money.'],
+  AE: ['United Arab Emirates', [['Police', '999'], ['Ambulance', '998'], ['Fire', '997'], ['Abu Dhabi Police Aman (report crime)', '8002626'], ['Dubai Police e-crime', 'ecrime.ae']], 'Report it to the police: Abu Dhabi Police Aman on 8002626 or Dubai Police at ecrime.ae, or 999 in an emergency.'],
+  US: ['United States', [['Emergency', '911'], ['Report fraud (FTC)', 'reportfraud.ftc.gov'], ['Report internet crime (FBI)', 'ic3.gov'], ['Identity theft recovery (FTC)', 'identitytheft.gov']], 'Report it at reportfraud.ftc.gov and ic3.gov. For identity theft, use identitytheft.gov.'],
+  GB: ['United Kingdom', [['Emergency', '999'], ['Call your bank safely', '159'], ['Report fraud', '0300 123 2040']], 'Call your bank on 159, then report it on 0300 123 2040.'],
+  CA: ['Canada', [['Emergency', '911'], ['Canadian Anti-Fraud Centre', '1-888-495-8501']], 'Report it to the Canadian Anti-Fraud Centre (1-888-495-8501) and your local police.'],
+  AU: ['Australia', [['Emergency', '000'], ['Report scams', 'scamwatch.gov.au'], ['Report cyber crime', 'cyber.gov.au'], ['IDCARE (identity theft help)', '1800 595 160']], 'Report it at cyber.gov.au and scamwatch.gov.au. IDCARE (1800 595 160) helps with identity theft.'],
+  NZ: ['New Zealand', [['Emergency', '111'], ['Netsafe (scams and online harm)', '0508 638 723']], 'Report it to Netsafe (0508 638 723) and the police.'],
+  SG: ['Singapore', [['Police', '999'], ['Ambulance and fire', '995'], ['ScamShield helpline', '1799']], 'Call the ScamShield helpline on 1799 and file a police report.'],
+  XX: ['Other country', [['Emergency (works in the EU and many other countries)', '112']], 'Report it to the police and your national fraud or cyber-crime line.']
+};
+const country = () => COUNTRIES[state.crisis.country] ? state.crisis.country : 'IN';
+$('#country').innerHTML = Object.entries(COUNTRIES).map(([k, c]) => `<option value="${k}">${esc(c[0])}</option>`).join('');
+function renderLines() {
+  const c = COUNTRIES[country()];
+  $('#country').value = country();
+  $('#lines').innerHTML = c[1].map(([l, n]) => `<span>${esc(l)}</span><b class="${isWeb(n) ? 'web' : ''}">${numLink(n)}</b>`).join('');
+  $('#lines-note').textContent = country() === 'XX'
+    ? 'Add your country\'s police, ambulance and fraud numbers in the box below.'
+    : 'Numbers can change. Check them once against your government\'s official site.';
+}
+$('#country').addEventListener('change', e => {
+  state.crisis = { ...state.crisis, country: e.target.value };
+  save('crisis', state.crisis);
+  renderLines(); renderBanks(); renderHit();
+});
+function fillFields() {
+  document.querySelectorAll('[data-k]').forEach(el => { el.value = state.crisis[el.dataset.k] || ''; });
+  renderLines();
+}
+$('main').addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  state.crisis = { ...state.crisis, [k]: e.target.value };
+  later('crisis', () => save('crisis', state.crisis));
+});
+$('#copy-sheet').addEventListener('click', async () => {
+  const c = state.crisis, co = COUNTRIES[country()], v = x => x || '-';
+  const steps = [...document.querySelectorAll('#crisis .alarm li')].map((li, i) => (i + 1) + '. ' + li.textContent).join('\n');
+  const nums = co[1].map(([l, n]) => l + ': ' + n).join('\n');
+  const txt = `AIGEDDON EMERGENCY SHEET (${today()})\n\nIF BANKS OR PAYMENTS ARE DOWN\n${steps}\n\nEMERGENCY AND FRAUD NUMBERS (${co[0]})\n${nums}\n${c.fraud ? 'Also: ' + c.fraud + '\n' : ''}\nBANK HELPLINES\n${v(c.banks)}\n\nPEOPLE\n${v(c.family)}\nOut-of-town contact: ${v(c.outcontact)}\nMeeting point: ${v(c.meet)}\nBackup meeting point: ${v(c.meet2)}\n\nWHO CHECKS ON WHOM\n${v(c.checks)}\n\nCARE NEEDS\n${v(c.care)}\n\nSCHOOLS AND WORK\n${v(c.school)}\n\nCash at home: ${v(c.cash)}\n`;
+  $('#crisis-msg').textContent = await copy(txt) ? 'Copied. Paste it into your notes and print it.' : 'Copying was blocked by the browser.';
+});
+
+/* ---------- CRISIS: bank and card helplines ---------- */
+// Checked against each bank's own website in Dec 2026, except where unconfirmed: true (third-party sites only).
+// [label, number, kind]; kind: free | paid | abroad | collect
+const KIND = { free: 'Toll-free', paid: 'Charged', abroad: 'From abroad, charged', collect: 'From abroad, call collect' };
+const BANKS = {
+  IN: [
+    { n: 'State Bank of India (SBI)', s: 'Accounts and debit cards', l: [['Customer care', '1800 1234', 'free'], ['Customer care', '1800 2100', 'free'], ['Customer care', '1800 11 2211', 'free'], ['Unauthorised transactions', '1800 11 1109', 'free'], ['From abroad', '+91 80 2659 9990', 'abroad']] },
+    { n: 'SBI Card', s: 'Credit cards', l: [['Helpline (press 2 for a lost or stolen card)', '1860 180 1290', 'paid']] },
+    { n: 'HDFC Bank', s: 'Accounts and cards', l: [['Phone banking', '1800 202 6161', 'free'], ['Phone banking', '1860 267 6161', 'paid'], ['Unauthorised transactions', '1800 258 6161', 'free'], ['From abroad', '+91 22 6160 6160', 'abroad']], x: 'Block a credit card by SMS: BLOCK CC and the last 4 digits to 7308080808, from your registered mobile.' },
+    { n: 'ICICI Bank', s: 'Accounts and cards', l: [['Customer care (24 hours)', '1800 1080', 'free'], ['From abroad', '+91 22 3366 7777', 'abroad']] },
+    { n: 'Axis Bank', s: 'Accounts and cards', l: [['Customer care', '1800 4030', 'free'], ['Customer care', '1800 4080', 'free'], ['Lost card, or from abroad', '+91 80 6802 6802', 'abroad'], ['Lost card, or from abroad', '+91 40 4886 8888', 'abroad']] },
+    { n: 'Kotak Mahindra Bank', s: 'Accounts and credit cards', l: [['Customer care (24 hours)', '1860 266 2666', 'paid'], ['From abroad', '+91 22 6600 6022', 'abroad']], x: 'Kotak\'s pages list more than one overseas number; check kotak.com.' }
+  ],
+  AE: [
+    { n: 'Emirates NBD', s: 'Accounts and cards', l: [['24/7 call centre', '600 54 0000', 'paid'], ['From abroad', '+971 600 54 0000', 'abroad']], x: 'Say "lost or stolen card", or block the card in the app.' },
+    { n: 'ADCB', s: 'Accounts and cards', l: [['24/7 contact centre', '600 50 2030', 'paid'], ['From abroad', '+971 600 50 2030', 'abroad']], x: 'Excellency 600 50 2004 · Privilege 600 50 8008 · ADCB Islamic +971 600 56 2626.' },
+    { n: 'Dubai Islamic Bank', s: 'Accounts and cards', l: [['Call centre', '04 609 2222', 'paid'], ['From abroad', '+971 4 609 2222', 'abroad']], x: 'Say "I lost my card", or press 3.' },
+    { n: 'First Abu Dhabi Bank (FAB)', s: 'Accounts and cards', l: [['Customer care and fraud', '600 52 5500', 'paid']], u: true },
+    { n: 'Mashreq', s: 'Accounts and cards', l: [['Customer care', '04 424 4444', 'paid']], u: true },
+    { n: 'Sanadak', s: 'Independent complaints service, if your bank doesn\'t fix it', l: [['Sanadak', '800 72 623 25', 'free']], u: true }
+  ],
+  US: [
+    { n: 'Chase', s: 'Cards and banking', l: [['Credit cards', '1-800-432-3117', 'free'], ['Debit cards and personal banking', '1-800-935-9935', 'free']] },
+    { n: 'Bank of America', s: 'Credit cards, incl. lost or stolen', l: [['Credit cards', '1-800-732-9194', 'free'], ['From abroad', '1-302-738-5719', 'abroad']] },
+    { n: 'Citi', s: 'Cards, incl. lost or stolen', l: [['Customer service', '1-800-950-5114', 'free'], ['From abroad', '1-605-335-2222', 'collect']] },
+    { n: 'Wells Fargo', s: 'Cards', l: [['Credit cards (24 hours)', '1-800-642-4720', 'free'], ['Debit, ATM and prepaid cards', '1-800-869-3557', 'free'], ['From abroad', '1-925-825-7600', 'collect']] },
+    { n: 'Capital One', s: 'Debit cards', l: [['Lost or stolen debit card', '1-800-655-2265', 'free'], ['Debit card fraud', '1-888-464-0727', 'free']], x: 'Credit cards: use the number on the back of your card. Capital One\'s pages show different numbers.' },
+    { n: 'American Express', s: 'Cards', l: [['Lost or stolen card', '1-800-528-4800', 'free'], ['From abroad', '1-336-393-1111', 'collect']] },
+    { n: 'Discover', s: 'Cards', l: [['Customer service', '1-800-347-2683', 'free'], ['From abroad', '1-801-902-3100', 'abroad']], u: true }
+  ]
+};
+function renderBanks() {
+  const list = BANKS[country()], q = $('#bank-q').value.trim().toLowerCase(), cname = COUNTRIES[country()][0];
+  $('#bank-note').textContent = list
+    ? `${cname}. Tap a number to call. Banks change numbers, so check against the back of your card once. Lines marked Unconfirmed came from third-party sites only.`
+    : `No bank list for ${cname} yet. Use the number on the back of your card, and add it to My numbers in Act now.`;
+  $('#bank-q').hidden = !list;
+  const shown = (list || []).filter(b => !q || (b.n + ' ' + b.s).toLowerCase().includes(q));
+  $('#bank-list').innerHTML = shown.map((b, i) => `<div class="card bank"><h3>${esc(b.n)}</h3><p class="note" style="margin:2px 0 6px">${esc(b.s)}${b.u ? ' · <span class="unc">Unconfirmed</span>' : ''}</p>
+    ${b.l.map(([l, n, k]) => `<div class="bline"><span>${esc(l)}<br><span class="kind ${k}">${KIND[k]}</span></span>${numLink(n)}</div>`).join('')}
+    ${b.x ? `<p class="note">${esc(b.x)}</p>` : ''}
+    <div class="row"><button type="button" class="ghost small" data-addbank="${esc(b.n)}">Add to my numbers</button></div></div>`).join('')
+    || (list ? '<p class="note">No bank matches.</p>' : '');
+}
+$('#bank-q').addEventListener('input', renderBanks);
+$('#bank-list').addEventListener('click', e => {
+  const btn = e.target.closest('[data-addbank]'); if (!btn) return;
+  const b = BANKS[country()].find(x => x.n === btn.dataset.addbank);
+  const line = b.n + ' – ' + b.l[0][1], cur = state.crisis.banks || '';
+  if (!cur.includes(line)) state.crisis = { ...state.crisis, banks: (cur.trim() ? cur.trim() + '\n' : '') + line };
+  save('crisis', state.crisis); $('#c-banks').value = state.crisis.banks;
+  tap(btn, 'Added');
+});
+
+/* ---------- CRISIS: "I've been hit" first-hour guide + case log ---------- */
+const BANKLINK = '<a href="#crisis/banks">Bank lines</a>';
+const HIT = {
+  money: ['I sent money to a scammer', [
+    `Call your bank now on the number on your card or in ${BANKLINK}. Ask them to stop the payment and raise a fraud complaint. Write down the complaint number.`,
+    '{REPORT}',
+    'Stop all contact with the scammer. Never pay a "recovery" or "release" fee: that is a second scam.',
+    'Screenshot the chats, phone numbers, payment IDs and account details they used. Add them to the log below.',
+    'If you also shared an OTP, card details or a password, do the "I shared an OTP" steps too.',
+    'File a police report if your bank or the cyber-crime portal asks for one.'
+  ]],
+  otp: ['I shared an OTP, PIN, card details or a password', [
+    `Block the card in your bank app, or call the bank (${BANKLINK}). Ask them to stop any pending payments.`,
+    'If they made you install an app (AnyDesk, TeamViewer, a "support" or "KYC" app): turn on airplane mode, uninstall it, and don\'t bank on this phone until it is checked.',
+    'From a device you trust, change that account\'s password and sign out of all other sessions.',
+    'Check every account for payments or new payees you didn\'t add.',
+    'Turn on transaction alerts and lower your transfer limits.',
+    '{REPORT}'
+  ]],
+  txn: ['I see a payment I didn\'t make', [
+    `Lock or block the card in your bank app, then call the bank (${BANKLINK}) and dispute the payment. Write down the reference number.`,
+    'Report fast. In India, if it wasn\'t your fault, you owe nothing when you report it within 3 working days. In the US, reporting a debit card within 2 business days caps your loss at $50.',
+    'Check your other cards and accounts.',
+    'Change your online banking password and check for new payees.',
+    '{REPORT}'
+  ]],
+  phone: ['My phone is lost or stolen', [
+    'From another device, find, lock and if needed erase it: android.com/find or icloud.com/find.',
+    'Call your mobile operator to block the SIM, and ask for a replacement SIM with the same number.',
+    `Call your banks to block mobile banking, UPI and wallets on that number (${BANKLINK}).`,
+    'Change your email password and remove the lost phone from your Google or Apple account.',
+    'Report it to the police; you\'ll need this for insurance. In India, also block the phone at sancharsaathi.gov.in (CEIR).',
+    'Warn family and friends: scammers may message them from your accounts.'
+  ]],
+  sim: ['My SIM suddenly stopped working', [
+    'If others on the same network have signal, treat this as a possible SIM swap. Call your operator from another phone now.',
+    `Call your banks to freeze online banking and cards until your SIM works again (${BANKLINK}).`,
+    'From another device, change your email password and check the recovery phone wasn\'t changed.',
+    'Look for password-reset emails or "new device" alerts you didn\'t cause.',
+    'Ask your operator for a SIM-change or port-out lock.',
+    '{REPORT}'
+  ]],
+  account: ['My email or social account was hacked', [
+    'Use the official recovery page from a trusted device: accounts.google.com/signin/recovery, iforgot.apple.com, facebook.com/hacked or instagram.com/hacked.',
+    'Once you are in: change the password, sign out all other sessions, and remove recovery emails, phones, forwarding rules and apps you don\'t recognise.',
+    'Turn on a passkey or an authenticator app.',
+    'Change the password on every other site where you used the same one, banks first.',
+    'Warn your contacts not to act on messages "from you".',
+    'If it was your email: look for bank alerts or password resets sent while it was taken.'
+  ]],
+  arrest: ['Someone says I\'m under investigation or "digital arrest"', [
+    'Hang up. Police, CBI, customs and courts never arrest or question anyone by video call, or ask for money to clear your name.',
+    'Don\'t join video calls, don\'t share ID documents, and don\'t move money to have it "verified".',
+    'Tell your family now. Scammers keep victims isolated by saying "tell no one".',
+    '{REPORT}',
+    'If you already paid, do the "I sent money to a scammer" steps.'
+  ]]
+};
+const stepHTML = s => s === '{REPORT}' ? esc(COUNTRIES[country()][2]) : s;
+const strip = h => h.replace(/<[^>]+>/g, '');
+let closing = false;
+function renderHit() {
+  const box = $('#hit'), c = state.incident;
+  if (!c || !HIT[c.type]) {
+    box.innerHTML = Object.entries(HIT).map(([k, [t]]) => `<button type="button" class="ghost case-btn" data-case="${k}">${esc(t)}</button>`).join('');
+    return;
+  }
+  const [title, steps] = HIT[c.type];
+  box.innerHTML = `<div class="card"><h3 style="margin-top:0">${esc(title)}</h3><p class="note">Started ${esc(stamp(c.started))}</p>
+      ${steps.map((s, i) => `<div class="item ${c.done[i] ? 'done' : ''}"><button class="tick" type="button" data-step="${i}" aria-pressed="${!!c.done[i]}" aria-label="Step ${i + 1}">✓</button><div>${stepHTML(s)}</div></div>`).join('')}</div>
+    <form class="card" id="log-form"><h3 style="margin-top:0">Case log</h3>
+      <p class="note">What happened, when, amounts, reference numbers, who you spoke to. Don't write full card numbers or passwords.</p>
+      <label for="log-text">New entry</label><textarea id="log-text" style="min-height:80px"></textarea>
+      <div class="row"><button type="submit">Add to log</button></div>
+      <div id="log-list">${c.log.slice().reverse().map(x => `<div class="vitem"><b>${esc(stamp(x.t))}</b><pre>${esc(x.x)}</pre></div>`).join('')}</div>
+    </form>
+    <div class="row"><button type="button" id="case-copy">Copy report</button><button type="button" class="${closing ? 'warn' : 'ghost'}" id="case-close">${closing ? 'Tap again to close' : 'Close this case'}</button></div>`;
+}
+$('#hit').addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.case) {
+    state.incident = { type: t.dataset.case, started: new Date().toISOString(), done: {}, log: [] };
+  } else if (t.dataset.step) {
+    const done = { ...state.incident.done }; done[t.dataset.step] = !done[t.dataset.step];
+    state.incident = { ...state.incident, done };
+  } else if (t.id === 'case-copy') {
+    const c = state.incident, [title, steps] = HIT[c.type];
+    const txt = `AIGEDDON CASE REPORT\nWhat happened: ${title}\nStarted: ${stamp(c.started)}\nCountry: ${COUNTRIES[country()][0]}\n\nSTEPS\n`
+      + steps.map((s, i) => (c.done[i] ? '[x] ' : '[ ] ') + strip(stepHTML(s))).join('\n')
+      + '\n\nLOG\n' + (c.log.map(x => stamp(x.t) + '\n' + x.x).join('\n\n') || '-') + '\n';
+    return copy(txt, t);
+  } else if (t.id === 'case-close') {
+    if (!closing) { closing = true; return renderHit(); }
+    closing = false; state.incident = null; localStorage.removeItem(LS + 'incident'); return renderHit();
+  } else return;
+  closing = false; save('incident', state.incident); renderHit();
+});
+$('#hit').addEventListener('submit', e => {
+  e.preventDefault();
+  const x = $('#log-text').value.trim(); if (!x) return;
+  state.incident = { ...state.incident, log: [...state.incident.log, { t: new Date().toISOString(), x }] };
+  save('incident', state.incident); renderHit();
+});
+
+/* ---------- CRISIS: outage playbooks ---------- */
+const PLAYS = [
+  ['Banks or payments are down', [
+    ['Check the bank\'s own app, website or official social account for a notice. Don\'t trust forwarded messages.', 'Don\'t keep retrying a failed payment: you may be charged twice when systems recover.', 'Switch to cash, or to your second bank or card.', 'Ignore offers of help, refunds or "re-verification". Scams spike during outages.'],
+    ['Note every failed or doubtful payment with time and amount, and screenshot errors.', 'Spend only on essentials and keep receipts.', 'Check on older relatives who rely on cards or UPI.'],
+    ['When service is back, compare statements line by line and dispute errors in writing.', 'Refill your cash to your 1-month fund.', 'Note what you were missing and add it to your checklist.']]],
+  ['Internet is down', [
+    ['Check whether it\'s only you: try mobile data, another app or a neighbour.', 'Use mobile data or a hotspot for anything urgent; turn off auto-updates and video to save data.', 'AIGeddon works offline: your numbers, plan and vault are on this phone.'],
+    ['Charge power banks while you have power.', 'Pay essentials in cash or at a branch. Don\'t give card details to anyone offering to pay "for you".', 'Use SMS and ordinary calls, which often keep working.'],
+    ['Expect phishing about the outage ("claim compensation", "reconnect your service"). Go to the provider directly.', 'Save offline maps and key documents for next time.']]],
+  ['Mobile network is down', [
+    ['In an emergency, still dial the emergency number: phones try any available network for it.', 'Use Wi-Fi calling, or WhatsApp and FaceTime over Wi-Fi.', 'SMS sometimes gets through when calls don\'t. Keep messages short.'],
+    ['If family can\'t reach each other, go to your agreed meeting point (Ready → Household).', 'Check in with your out-of-town contact.', 'Bank OTPs may not arrive, so don\'t start important transactions.'],
+    ['If only your SIM is dead while others work, treat it as a possible SIM swap (I\'ve been hit → SIM).', 'Consider a second SIM from a different operator.']]],
+  ['Power cut', [
+    ['Use torches, not candles. Unplug sensitive electronics so a surge can\'t damage them when power returns.', 'Keep the fridge and freezer shut: a closed fridge stays cold about 4 hours, a full freezer about 2 days.', 'Put your phone in low-power mode and save the battery for calls.'],
+    ['Run generators outdoors only, away from windows: the fumes can kill.', 'Check on neighbours who rely on medical equipment.', 'Use stored water if pumps have stopped.'],
+    ['Throw away chilled food that sat above 4°C for more than 2 hours.', 'Restock batteries, water and medicines.']]],
+  ['A big cyber attack is in the news', [
+    ['Don\'t click "check if you\'re affected" links in messages. Go to the company\'s app or site yourself.', 'Don\'t move money in a panic. That\'s what scammers are waiting for.'],
+    ['Update your phone and computer.', 'If the company holds your data, change that password and anywhere you reused it.', 'Watch your accounts, with alerts on.'],
+    ['Expect follow-up phishing that uses your leaked details (name, address, orders).', 'Check your credit report for new loans or cards (Ready → Security).']]]
+];
+$('#playbooks').innerHTML = PLAYS.map(([t, [h, d, w]]) => `<details class="acc"><summary>${esc(t)}</summary>
+  ${[['First hour', h], ['First day', d], ['First week', w]].map(([k, a]) => `<h4>${k}</h4><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>`).join('');
+
+/* ---------- tabs and sub-sections, offline banner, offline cache ---------- */
+const TABS = { ready: ['', 'security', 'fund', 'supplies', 'household'], check: ['', 'link', 'password', 'scams'], vault: [''], crisis: ['', 'hit', 'banks', 'outage'] };
+function route() {
+  const [t0, s0 = ''] = location.hash.slice(1).split('/');
+  const t = TABS[t0] ? t0 : 'ready', s = TABS[t].includes(s0) ? s0 : '';
+  for (const id in TABS) $('#' + id).hidden = id !== t;
+  $('#' + t).querySelectorAll('[data-sub]').forEach(d => { d.hidden = d.dataset.sub !== s; });
+  $('#' + t).querySelectorAll('.seg a').forEach(a => a.getAttribute('href') === '#' + t + (s ? '/' + s : '') ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+const net = () => { $('#offline').hidden = navigator.onLine; };
+addEventListener('online', net); addEventListener('offline', net);
+
+renderReady(); renderFund(); renderSupplies(); renderVault(); fillFields(); renderBanks(); renderHit(); generate(); route(); net();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('offline cache not set up', e));
+}
+</script>
+<script>
+/* ---------- boot screen + synth intro (generated live, no audio files) ---------- */
+{
+const intro = document.getElementById('intro');
+const SKIP = 'crisiskit:skipIntro';
+let skip = false; try { skip = localStorage.getItem(SKIP) === '1'; } catch {}
+if (skip) intro.remove();
+else {
+  const log = document.getElementById('boot-log'), data = document.getElementById('boot-data');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pre = ['> BOOT SEQUENCE INITIATED', '> SCANNING FINANCIAL GRID .......', '> PAYMENT RAILS ........ UNSTABLE', '> HOSTILE AI TRAFFIC ... DETECTED', '> AWAITING OPERATOR'];
+  const score = document.getElementById('score').textContent;
+  const post = ['> OPERATOR CONFIRMED', '> READINESS LEVEL ...... ' + score, '> PROTOCOL AIGEDDON ..... ONLINE'];
+  const timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const type = (lines, start, gap) => lines.forEach((l, i) => later(() => { log.textContent += (log.textContent ? '\n' : '') + l; }, start + i * gap));
+  type(pre, 200, reduce ? 0 : 450);
+  const hex = () => Array.from({ length: 6 }, () => Math.random().toString(16).slice(2, 10).toUpperCase() + '  ' + (Math.random() * 999).toFixed(2).padStart(6, '0')).join('\n');
+  data.textContent = hex();
+  const dataTimer = reduce ? 0 : setInterval(() => { data.textContent = hex(); }, 180);
+
+  function theme() {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const A = new AC(), out = A.createGain(), t0 = A.currentTime + 0.05;
+    out.gain.value = 0.55; out.connect(A.destination);
+    const env = (g, t, peak, dur) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); };
+    const noise = A.createBuffer(1, A.sampleRate * 0.6, A.sampleRate); const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    // dark drone with an opening filter
+    for (const [f, det] of [[55, 0], [55, -9], [82.4, 6]]) {
+      const o = A.createOscillator(), lp = A.createBiquadFilter(), g = A.createGain();
+      o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det;
+      lp.type = 'lowpass'; lp.Q.value = 6; lp.frequency.setValueAtTime(90, t0); lp.frequency.exponentialRampToValueAtTime(1400, t0 + 4.2); lp.frequency.exponentialRampToValueAtTime(200, t0 + 6);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.12, t0 + 1.2); g.gain.setValueAtTime(0.12, t0 + 4.4); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 6.2);
+      o.connect(lp).connect(g).connect(out); o.start(t0); o.stop(t0 + 6.3);
+    }
+    // steady pulse: low thump every half second, metal hit on the off-beats
+    for (let i = 0; i < 9; i++) {
+      const t = t0 + i * 0.5;
+      const k = A.createOscillator(), kg = A.createGain();
+      k.frequency.setValueAtTime(110, t); k.frequency.exponentialRampToValueAtTime(38, t + 0.28);
+      env(kg, t, 0.9, 0.35); k.connect(kg).connect(out); k.start(t); k.stop(t + 0.4);
+      if (i % 2) {
+        const n = A.createBufferSource(), bp = A.createBiquadFilter(), ng = A.createGain();
+        n.buffer = noise; bp.type = 'bandpass'; bp.frequency.value = 3200 + i * 150; bp.Q.value = 8;
+        env(ng, t + 0.25, 0.35, 0.3); n.connect(bp).connect(ng).connect(out); n.start(t + 0.25); n.stop(t + 0.6);
+      }
+    }
+    // final impact: thump + minor chord stab
+    const tf = t0 + 4.5;
+    for (const f of [110, 130.8, 164.8, 220]) {
+      const o = A.createOscillator(), g = A.createGain();
+      o.type = 'sawtooth'; o.frequency.value = f; env(g, tf, 0.09, 1.6);
+      o.connect(g).connect(out); o.start(tf); o.stop(tf + 1.7);
+    }
+    const b = A.createOscillator(), bg = A.createGain();
+    b.frequency.setValueAtTime(80, tf); b.frequency.exponentialRampToValueAtTime(30, tf + 0.8);
+    env(bg, tf, 1, 1); b.connect(bg).connect(out); b.start(tf); b.stop(tf + 1.1);
+    setTimeout(() => A.close().catch(() => {}), 7000);
+  }
+
+  function enter(sound) {
+    try { if (document.getElementById('skip-intro').checked) localStorage.setItem(SKIP, '1'); } catch {}
+    document.querySelector('#intro .go').style.visibility = 'hidden';
+    if (sound) { try { theme(); } catch (e) { console.warn('sound failed', e); } }
+    timers.forEach(clearTimeout);
+    log.textContent = pre.join('\n');
+    const d = reduce ? 0 : 700;
+    type(post, 300, d);
+    setTimeout(() => { intro.classList.add('gone'); clearInterval(dataTimer); setTimeout(() => intro.remove(), 700); }, reduce ? 600 : 300 + d * 3 + 1700);
+  }
+  document.getElementById('enter-sound').addEventListener('click', () => enter(true));
+  document.getElementById('enter-silent').addEventListener('click', () => enter(false));
+  document.getElementById('enter-sound').focus();
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "AIGeddon",
+  "short_name": "AIGeddon",
+  "description": "Readiness checklist, scam check, encrypted vault and crisis screen for bank, payment and internet outages. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffe3dc",
+  "theme_color": "#0d7680",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
