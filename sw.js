@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the phone so it opens with no internet.
 // Bump VERSION whenever any file below changes, so phones pick up the update.
-const VERSION = 'ai-geddon-v9';
+const VERSION = 'ai-geddon-v10';
 const FILES = [
   './',
   './index.html',
